@@ -4,6 +4,7 @@ import { loadKit, pick } from '../audio/percussion.js';
 import { hit } from '../audio/instruments.js';
 import { initSeg } from '../core/seg.js';
 import { motion } from '../core/motion.js';
+import { initCoach, keepInView } from './coach.js';
 
 const CHECK =
   '<svg class="check-draw" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-15"/></svg>';
@@ -11,6 +12,9 @@ const COUNT_IN = 4;
 const SCORED = 12;
 const ON = 0.07; // ±70 ms counts as on the beat
 const CLOSE = 0.14; // ±140 ms counts as close
+
+const TEMPO = { 72: 'slow', 96: 'medium', 120: 'fast' };
+const IDLE_HINT = 'Tap the pads to play freely, or press Start and tap along with the click.';
 
 const SOUND = {
   drum: { bass: ['drumBass', 0.95], tone: ['drumTone', 0.8] },
@@ -22,7 +26,8 @@ export function initMST(root) {
   if (!root) return;
   const $ = (s) => root.querySelector(s);
   const pads = [...root.querySelectorAll('[data-pad]')];
-  const latencyEl = $('[data-latency]');
+  const work = $('[data-work]');
+  const hintEl = $('[data-mst-hint]');
   const startBtn = $('[data-beat-start]');
   const startLabel = $('[data-beat-label]');
   const lights = [...root.querySelectorAll('[data-lights] i')];
@@ -33,7 +38,7 @@ export function initMST(root) {
 
   let kit = null;
   let pending = null;
-  let latencyShown = false;
+  let delayNoted = false;
   let beat = null;
   let release = null;
   const kitReady = loadKit()
@@ -43,12 +48,15 @@ export function initMST(root) {
   if (!audio.audioSupported) {
     pads.forEach((p) => (p.disabled = true));
     startBtn.disabled = true;
-    latencyEl.textContent = 'This browser cannot play Web Audio.';
+    hintEl.textContent = 'This browser cannot play sound, so the pads are switched off.';
   }
 
+  const readyText = () => `Ready · ${TEMPO[tempo.value]}, ${tempo.value} beats a minute`;
   const tempo = initSeg(tempoSeg, {
     onChange() {
       if (beat) cancelBeat();
+      result.hidden = true;
+      countEl.textContent = readyText();
     },
   });
 
@@ -63,19 +71,19 @@ export function initMST(root) {
       rate: 1 + (Math.random() * 2 - 1) * 0.012,
       pan: name === 'maracas' ? 0.18 : name === 'clap' ? -0.12 : 0,
     });
-    if (!latencyShown) {
-      latencyShown = true;
-      // Browsers report output latency only once audio is flowing.
-      setTimeout(showLatency, 600);
-    }
+    // Browsers report output delay only once audio is flowing.
+    if (!delayNoted) setTimeout(noteDelay, 600);
     return true;
   }
 
-  function showLatency() {
+  // Plain words, and only when it matters (Bluetooth headphones add ~100–250 ms).
+  function noteDelay() {
+    if (delayNoted) return;
+    delayNoted = true;
     const ms = Math.round(audio.outputLatency() * 1000);
-    latencyEl.innerHTML = ms
-      ? `Device-reported audio delay: <strong>${ms} ms</strong>${ms > 60 ? ' · Bluetooth headphones add delay. The beat score corrects for what your device reports.' : ''}`
-      : 'Sound is on. Wired headphones or the phone speaker give the tightest timing.';
+    if (ms > 60 && !beat) {
+      hintEl.textContent = `Your sound arrives about ${ms} ms late (common with Bluetooth headphones). The beat score allows for it.`;
+    }
   }
 
   audio.onState((s) => {
@@ -191,6 +199,7 @@ export function initMST(root) {
       return;
     }
     if (seq !== startSeq || beat) return; // a newer tap took over while the kit loaded
+    keepInView(work);
     const bpm = Number(tempo.value);
     const ibi = 60 / bpm;
     const t0 = ctx.currentTime + 0.45;
@@ -211,9 +220,10 @@ export function initMST(root) {
       raf: 0,
     };
     release = audio.claim('mst-beat', () => cancelBeat(true));
-    setTimeout(showLatency, 600);
+    setTimeout(noteDelay, 600);
     root.classList.add('is-beating');
     startLabel.textContent = 'Stop';
+    hintEl.textContent = 'Tap any pad on every click. The 4 count-in clicks are not scored.';
     loop(beat);
   }
 
@@ -248,6 +258,7 @@ export function initMST(root) {
       if (idx !== lastIdx) {
         lastIdx = idx;
         if (idx < 0) countEl.textContent = 'Get ready…';
+        else if (idx === COUNT_IN) hintEl.textContent = 'Now: one tap on every click.';
         else if (idx < COUNT_IN) countEl.textContent = `Count-in ${idx + 1} of ${COUNT_IN}`;
         else if (idx < COUNT_IN + SCORED) {
           countEl.textContent = `Beat ${idx - COUNT_IN + 1} of ${SCORED}`;
@@ -287,7 +298,8 @@ export function initMST(root) {
       }
     });
     endRun(b, fromClaim);
-    countEl.textContent = 'Stopped. Start again when ready.';
+    countEl.textContent = readyText();
+    hintEl.textContent = 'Stopped. Press Start to try again, or keep playing freely.';
   }
 
   function finishBeat(b) {
@@ -312,8 +324,8 @@ export function initMST(root) {
         ms <= 8
           ? 'On average you were right on the beat.'
           : mean < 0
-            ? `On average you tapped <strong>${ms} ms ahead</strong> of the beat. Tapping slightly early is typical: people anticipate the beat.<a class="cite" href="#ref-repp">[10]</a>`
-            : `On average you tapped <strong>${ms} ms after</strong> the beat. Try to anticipate the click rather than react to it.`;
+            ? `On average <strong>${ms} ms early</strong>: normal, people anticipate the beat.<a class="cite" href="#ref-repp">[10]</a>`
+            : `On average <strong>${ms} ms late</strong>: try to anticipate the click rather than react to it.`;
     }
     const tempos = ['72', '96', '120'];
     const nextTempo = tempos[tempos.indexOf(String(b.bpm)) + 1];
@@ -324,16 +336,18 @@ export function initMST(root) {
         <ul class="result__stats">
           <li><span class="dot dot--on"></span>${onTime} on the beat</li>
           <li><span class="dot dot--close"></span>${close} close</li>
-          <li><span class="dot dot--miss"></span>${missed} missed or off</li>
-          ${steady ? `<li>Timing spread ${Math.round(sd)} ms · ${steady}</li>` : ''}
+          <li><span class="dot dot--miss"></span>${missed} missed</li>
+          ${steady ? `<li>Rhythm: ${steady}</li>` : ''}
         </ul>
-        ${avg ? `<p>${avg}</p>` : '<p>Tap any pad each time you hear the click.</p>'}
-        <p class="result__why">Holding a steady beat means predicting, attending and correcting moment to moment: the frontoparietal attention skills Active MST targets in executive dysfunction &amp; poor attention.</p>
+        <p>${avg || 'Tap any pad each time you hear the click.'}</p>
         <div class="result__actions">
           <button class="btn btn--primary btn--sm" type="button" data-again><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg> Again</button>
-          ${good && nextTempo ? `<button class="btn btn--ghost btn--sm" type="button" data-faster>Try ${nextTempo} BPM <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>` : ''}
+          ${good && nextTempo ? `<button class="btn btn--ghost btn--sm" type="button" data-faster>Try ${TEMPO[nextTempo]} <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>` : ''}
         </div>
       </div>`;
+    hintEl.textContent = good
+      ? 'Holding a steady beat takes prediction, attention and constant correction: the skills Active MST trains.'
+      : IDLE_HINT;
     result.hidden = false;
     result.classList.toggle('is-good', good);
     result.querySelector('[data-again]').addEventListener('click', startBeat);
@@ -353,4 +367,12 @@ export function initMST(root) {
     else startBeat();
   });
   buildTrack();
+  initCoach(work, {
+    key: 'buc-mst-intro-seen',
+    onOpen() {
+      cancelBeat();
+      result.hidden = true;
+    },
+    onStart: startBeat,
+  });
 }

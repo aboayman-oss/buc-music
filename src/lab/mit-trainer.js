@@ -5,6 +5,7 @@ import { hit } from '../audio/instruments.js';
 import { singPhrase, PHRASES } from '../audio/voice.js';
 import { initSeg } from '../core/seg.js';
 import { motion } from '../core/motion.js';
+import { initCoach, keepInView } from './coach.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 const CHECK =
@@ -17,10 +18,10 @@ const VOICES = {
 };
 
 const STAGES = {
-  1: { label: 'Listen', sylDur: 1.0, scored: false, hint: 'Listen and watch the contour: stressed syllables go high. The therapist taps each syllable.' },
-  2: { label: 'Sing & tap', sylDur: 1.0, scored: true, hint: 'Sing along and tap the pad with your left hand as each syllable begins.' },
-  3: { label: 'Support fades', sylDur: 1.0, scored: true, hint: 'The voice fades out partway. Keep singing and tapping on your own.' },
-  4: { label: 'Toward speech', sylDur: 0.5, scored: true, hint: 'Faster and closer to normal speech rhythm. Keep tapping each syllable.' },
+  1: { label: 'Listen', sylDur: 1.0, scored: false, hint: 'Step 1: press play and listen. Watch which syllables go high; the pad shows the therapist’s taps.' },
+  2: { label: 'Sing & tap', sylDur: 1.0, scored: true, hint: 'Step 2: after two count-in taps, tap the pad once as each syllable begins. Sing along if you like.' },
+  3: { label: 'Voice fades', sylDur: 1.0, scored: true, hint: 'Step 3: the voice fades out partway. Keep tapping, and singing, on your own.' },
+  4: { label: 'Speech', sylDur: 0.5, scored: true, hint: 'Step 4: faster and closer to normal speech. Keep one tap per syllable.' },
 };
 
 export function initMIT(root) {
@@ -35,6 +36,7 @@ export function initMIT(root) {
   const brain = $('[data-minibrain]');
   const score = $('[data-mit-score]');
   const steps = [...root.querySelectorAll('[data-stage]')];
+  const work = $('[data-work]');
 
   let phraseKey = 'water';
   let stage = 1;
@@ -107,6 +109,7 @@ export function initMIT(root) {
     playLabel.textContent = `Play step ${n}`;
     hint.textContent = STAGES[n].hint;
     padSub.textContent = STAGES[n].scored ? 'Tap once per syllable' : 'The therapist taps here';
+    playBtn.setAttribute('aria-label', `Play step ${n}: ${STAGES[n].label}`);
     root.dataset.stage = n;
   }
   steps.forEach((b) =>
@@ -274,6 +277,7 @@ export function initMIT(root) {
       countIn: Array.from({ length: lead }, (_, i) => t0 - (lead - i) * st.sylDur),
     };
     run = r;
+    keepInView(work);
     release = audio.claim('mit', () => stopRun(true));
     root.classList.add('is-running');
     playLabel.textContent = 'Stop';
@@ -321,7 +325,25 @@ export function initMIT(root) {
     playLabel.textContent = `Play step ${stage}`;
     setActive(-1, 1);
     if (!STAGES[r.stage].scored) {
-      hint.textContent = 'Now try step 2: sing along and tap each syllable with your left hand.';
+      // Guide straight into the first active step.
+      hint.textContent = 'Your turn next: tap the pad on each syllable.';
+      score.innerHTML = `
+        <div class="result__body">
+          <p class="result__big">Your turn <span>step 2: sing &amp; tap</span></p>
+          <p>The same phrase plays after two count-in taps. Tap the pad once as each syllable begins.</p>
+          <div class="result__actions">
+            <button class="btn btn--primary btn--sm" type="button" data-next><svg class="ico ico--fill" aria-hidden="true"><use href="#i-play"/></svg> Start step 2</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-again><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg> Hear it again</button>
+          </div>
+        </div>`;
+      score.hidden = false;
+      score.classList.remove('is-good');
+      score.querySelector('[data-again]').addEventListener('click', start);
+      score.querySelector('[data-next]').addEventListener('click', () => {
+        setStage(2);
+        score.hidden = true;
+        start();
+      });
       return;
     }
     const n = r.onsets.length;
@@ -389,4 +411,15 @@ export function initMIT(root) {
 
   buildContour();
   setStage(1);
+  initCoach(work, {
+    key: 'buc-mit-intro-seen',
+    onOpen() {
+      stopRun();
+      score.hidden = true;
+    },
+    onStart() {
+      setStage(1);
+      start();
+    },
+  });
 }

@@ -128,30 +128,51 @@
 .symptom.is-open .vig-calm { opacity: 1; }
 .symptom.is-open .vig-jag { opacity: 0; }
 
-.symptoms.is-active .vig-sun { animation: sun-set 7s var(--ease-inout) infinite; }
-.symptoms.is-active .vig-night { animation: night 7s var(--ease-inout) infinite; }
-.symptoms.is-active .vig-moon { animation: moon 7s var(--ease-inout) infinite; }
-.symptoms.is-active .vig-ripple { animation: ripple 7s var(--ease-inout) infinite; }
-@keyframes sun-set { 0%, 12% { transform: translateY(-8px); } 55%, 100% { transform: translateY(26px); } }
-@keyframes night { 0%, 20% { opacity: 0; } 60%, 92% { opacity: 0.82; } 100% { opacity: 0; } }
-@keyframes moon { 0%, 45% { opacity: 0; } 65%, 92% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ripple { 0%, 40% { opacity: 0.15; } 70%, 92% { opacity: 1; } 100% { opacity: 0.15; } }
+/* Each vignette is one seamless story loop: its 0% and 100% frames are identical. */
+.symptoms.is-active .vig-sun { animation: sd-sun 8s var(--ease-inout) infinite; }
+.symptoms.is-active .vig-night { animation: sd-night 8s ease-in-out infinite; }
+.symptoms.is-active .vig-moon { animation: sd-moon 8s ease-in-out infinite; }
+.symptoms.is-active .vig-ripple { animation: sd-ripple 8s ease-in-out infinite; }
+/* day → sunset → night (agitation rises) → sunrise → day */
+@keyframes sd-sun { 0%, 8% { transform: translateY(-8px); } 42%, 80% { transform: translateY(26px); } 100% { transform: translateY(-8px); } }
+@keyframes sd-night { 0%, 24% { opacity: 0; } 48%, 78% { opacity: 0.82; } 96%, 100% { opacity: 0; } }
+@keyframes sd-moon { 0%, 40% { opacity: 0; } 56%, 76% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes sd-ripple { 0%, 30% { opacity: 0.15; } 54%, 78% { opacity: 1; } 94%, 100% { opacity: 0.15; } }
 
-.symptoms.is-active .vig-l { animation: letter 4.2s ease-in-out infinite; animation-delay: calc(var(--d) * 260ms); }
-@keyframes letter { 0%, 25% { opacity: 1; } 45%, 80% { opacity: 0.08; } 100% { opacity: 1; } }
+/* Aphasia: the word attempt builds letter by letter, then dissolves together. */
+.vl { fill-opacity: 0; }
+.symptoms.is-active .vl0 { animation: vl-0 5s ease-out infinite; }
+.symptoms.is-active .vl1 { animation: vl-1 5s ease-out infinite; }
+.symptoms.is-active .vl2 { animation: vl-2 5s ease-out infinite; }
+.symptoms.is-active .vl3 { animation: vl-3 5s ease-out infinite; }
+.symptoms.is-active .vig-gap { animation: vl-gap 5s ease-in-out infinite; }
+@keyframes vl-0 { 0%, 8% { fill-opacity: 0; } 14%, 64% { fill-opacity: 1; } 80%, 100% { fill-opacity: 0; } }
+@keyframes vl-1 { 0%, 20% { fill-opacity: 0; } 26%, 64% { fill-opacity: 1; } 80%, 100% { fill-opacity: 0; } }
+@keyframes vl-2 { 0%, 32% { fill-opacity: 0; } 38%, 64% { fill-opacity: 0.55; } 80%, 100% { fill-opacity: 0; } }
+@keyframes vl-3 { 0%, 46% { fill-opacity: 0; } 52%, 64% { fill-opacity: 1; } 80%, 100% { fill-opacity: 0; } }
+@keyframes vl-gap { 0%, 40% { opacity: 0.35; } 52%, 70% { opacity: 1; } 86%, 100% { opacity: 0.35; } }
 
-.symptoms.is-active .symptom:not(.is-open) .vig-jag { animation: jitter 180ms steps(2) infinite; }
-@keyframes jitter { 0% { transform: translate(0, 0); } 50% { transform: translate(0.8px, -1px); } 100% { transform: translate(-0.8px, 1px); } }
+/* Agitation: an erratic trace scrolls without end; opening the card swaps in a calm wave. */
+.symptoms.is-active .vig-jag { animation: agi-jag 1.6s linear infinite; }
+.symptoms.is-active .vig-calm { animation: agi-calm 3.2s linear infinite; }
+@keyframes agi-jag { to { transform: translateX(-48px); } }
+@keyframes agi-calm { to { transform: translateX(-42px); } }
 
-.symptoms.is-active .vig-fade { animation: fade-memory 5s ease-in-out infinite; animation-delay: calc((1 - var(--d)) * 500ms); }
-@keyframes fade-memory { 0%, 20% { opacity: 1; } 50%, 85% { opacity: 0.1; } 100% { opacity: 1; } }
+/* Memory: recent memories appear, then fade before they consolidate; the past stays. */
+.vig-fade { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.symptoms.is-active .vm-a { animation: mem-a 5.4s var(--ease-out) infinite; }
+.symptoms.is-active .vm-b { animation: mem-b 5.4s var(--ease-out) infinite; }
+@keyframes mem-a { 0%, 6% { opacity: 0; transform: scale(0.4); } 16%, 54% { opacity: 1; transform: none; } 76%, 100% { opacity: 0; transform: none; } }
+@keyframes mem-b { 0%, 22% { opacity: 0; transform: scale(0.4); } 32%, 50% { opacity: 1; transform: none; } 68%, 100% { opacity: 0; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
+  /* One representative still frame per vignette. */
   .vig-sun { transform: translateY(14px); }
   .vig-night { opacity: 0.5; }
   .vig-moon { opacity: 0.8; }
+  .vl0, .vl1 { fill-opacity: 1; }
+  .vl3 { fill-opacity: 0.6; }
   .vig-fade { opacity: 0.25; }
-  .vig-l[style*='--d:2'], .vig-l[style*='--d:3'] { opacity: 0.15; }
 }
 
 /* ==========================================================
@@ -178,6 +199,7 @@
   border: 1px solid var(--line);
 }
 .mvis { width: 100%; height: auto; max-height: 220px; }
+.modality__ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 .modality__name { font-size: var(--step-3); }
 .modality__full {
   margin-top: 6px;
@@ -532,6 +554,28 @@
   white-space: nowrap;
 }
 
+.term.bbw {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 2px 6px 2px 8px;
+  border: 0;
+  font: inherit;
+  font-size: 0.88em;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  vertical-align: baseline;
+  transition: background-color var(--dur-ui), transform var(--dur-press) var(--ease-out);
+}
+.term.bbw .ico { width: 14px; height: 14px; transition: transform var(--dur-ui) var(--ease-out); }
+.term.bbw[aria-expanded='true'] .ico { transform: rotate(45deg); }
+.term.bbw:hover { background: #f05a5f; }
+.term.bbw:active { transform: scale(0.96); }
+.term.bbw[aria-expanded='true'] { color: #fff; }
+.deprx__bbw-def { margin-top: 8px; font-size: var(--step--1); color: var(--ink-2); }
 .deprx { margin-top: 22px; }
 .deprx__prompt { font-size: var(--step--1); color: var(--ink-3); }
 .deprx__classes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }

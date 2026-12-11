@@ -6,6 +6,8 @@ import { initMIT } from './mit-trainer.js';
 import { initMST } from './mst-pads.js';
 import { initMemory } from './memory-match.js';
 import { initOrbit } from './orbit-tracker.js';
+import { initMimic } from './mimic.js';
+import { initMedia } from './media.js';
 import { initAnomia } from './anomia-cues.js';
 import { initSundown } from './sundown-sim.js';
 
@@ -28,6 +30,8 @@ export function initLab(lab) {
   safe('mst', () => initMST($('[data-mst]')));
   safe('memory', () => initMemory($('[data-memory]')));
   safe('orbit', () => initOrbit($('[data-orbit]')));
+  safe('mimic', () => initMimic($('[data-mimic]')));
+  safe('media', () => initMedia(lab));
   safe('anomia', () => initAnomia($('[data-anomia]')));
   safe('sundown', () => initSundown($('[data-sundown]')));
   lab.classList.add('is-ready');

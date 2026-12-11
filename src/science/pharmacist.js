@@ -1,9 +1,18 @@
 // 06 · Clinical pharmacist role: role tabs + deprescribing explainer with a
 // Peak-End "taper → first-line PML" completion state.
 import { initSeg, swapPanels } from '../core/seg.js';
+import { initGlossary } from '../core/glossary.js';
+
+const TERMS = {
+  bbw: [
+    'FDA Black Box Warning',
+    'The strongest safety warning the U.S. Food and Drug Administration puts on a prescription medicine. It is printed inside a black border at the top of the label and flags risks that can lead to death or serious injury. The medicine can still be prescribed, but only after weighing that risk against the benefit, and with closer monitoring.<a class="cite" href="#ref-fda-label">[16]</a>',
+  ],
+};
 
 export function initPharmacist(root) {
   if (!root) return;
+  initGlossary(root, TERMS);
   const roles = [...root.querySelectorAll('[data-role]')];
   initSeg(root.querySelector('[data-roles]'), {
     onChange: (v) => swapPanels(roles, 'data-role', v),

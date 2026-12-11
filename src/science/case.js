@@ -4,6 +4,7 @@ import { initSeg, swapPanels } from '../core/seg.js';
 import { countUp } from '../core/motion.js';
 import { onceVisible } from '../core/observe.js';
 import { sunTimes, localMinutes, fmtMinutes } from '../core/sun.js';
+import { initGlossary } from '../core/glossary.js';
 
 const TERMS = {
   cheis: ['ChEIs', 'Cholinesterase inhibitors (e.g., donepezil, rivastigmine, galantamine), cognitive-enhancing drugs used in dementia. In this case they offered limited benefit.'],
@@ -20,26 +21,7 @@ export function initCase(root) {
   if (!root) return;
 
   // ---- Glossary terms ----
-  const pop = root.querySelector('[data-term-pop]');
-  const terms = [...root.querySelectorAll('[data-term]')];
-  terms.forEach((t) => {
-    t.setAttribute('aria-expanded', 'false');
-    t.addEventListener('click', () => {
-      const open = t.getAttribute('aria-expanded') !== 'true';
-      terms.forEach((x) => x.setAttribute('aria-expanded', 'false'));
-      if (open) {
-        const [name, def] = TERMS[t.dataset.term];
-        pop.innerHTML = `<strong>${name}:</strong> ${def}`;
-        pop.hidden = false;
-        pop.classList.remove('panel-enter');
-        void pop.offsetWidth;
-        pop.classList.add('panel-enter');
-        t.setAttribute('aria-expanded', 'true');
-      } else {
-        pop.hidden = true;
-      }
-    });
-  });
+  initGlossary(root, TERMS);
 
   // ---- Morning / Evening ----
   const day = root.querySelector('[data-day]');
