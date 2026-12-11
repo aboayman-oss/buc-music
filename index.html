@@ -2,115 +2,703 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Music Therapy Audio Examples | BUC</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(160deg, #0d2a44 0%, #133E62 50%, #2B5F82 100%);
-      color: #f0f8ff;
-      min-height: 100vh;
-      padding: 24px 16px 40px;
-      line-height: 1.5;
-    }
-    .container { max-width: 520px; margin: 0 auto; }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: #6EACC9;
-      border: 1px solid rgba(110, 172, 201, 0.4);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-size: 24px;
-      line-height: 1.25;
-      margin-bottom: 8px;
-      color: #ffffff;
-    }
-    h1 span { color: #6EACC9; }
-    .subtitle {
-      font-size: 14px;
-      color: #cfe6f5;
-      margin-bottom: 24px;
-    }
-    .card {
-      background: rgba(19, 62, 98, 0.65);
-      border: 1px solid rgba(110, 172, 201, 0.3);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 16px;
-      backdrop-filter: blur(8px);
-    }
-    .card-tag {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #f5d27a;
-      letter-spacing: 0.6px;
-    }
-    .card h2 {
-      font-size: 18px;
-      margin: 4px 0 6px;
-      color: #ffffff;
-    }
-    .card p {
-      font-size: 13.5px;
-      color: #d6eaf8;
-      margin-bottom: 12px;
-    }
-    .audio-slot {
-      background: rgba(13, 42, 68, 0.7);
-      border: 1px dashed rgba(110, 172, 201, 0.45);
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-      font-size: 13px;
-      color: #9ecce3;
-    }
-    footer {
-      text-align: center;
-      margin-top: 28px;
-      font-size: 12px;
-      color: #9ecce3;
-      opacity: 0.85;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Targeted Music Therapy in Post-Ischemic Stroke Dementia | BUC</title>
+  <meta name="description" content="Interactive companion to the Badr University in Cairo neuropsychiatric pharmacy poster: explore the science of music therapy after stroke, then try PML, MIT and Active MST yourself." />
+  <meta name="theme-color" content="#0A2239" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="Targeted Music Therapy Protocols in Post-Ischemic Stroke Dementia" />
+  <meta property="og:description" content="Explore the science, then try each music therapy yourself. Neuropsychiatric Pharmacy Project • Badr University in Cairo." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <div class="container">
-    <div class="badge">Neuropsychiatric Pharmacy Project • BUC</div>
-    <h1>Targeted Music Therapy in <span>Post-Ischemic Stroke Dementia</span></h1>
-    <p class="subtitle">Interactive audio companion for the three clinical modalities.</p>
+  <a class="skip-link" href="#science">Skip to content</a>
 
-    <div class="card">
-      <div class="card-tag">Modality 1 • Personalized Music Listening</div>
-      <h2>Receptive PML</h2>
-      <p>Age-tailored familiar songs from the patient's youth to calm evening agitation and sundowning.</p>
-      <div class="audio-slot">Audio samples will be added here</div>
+  <!-- ============ ICON SPRITE ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8"/></symbol>
+    <symbol id="i-voice" viewBox="0 0 24 24"><circle cx="4" cy="15" r="1.6"/><circle cx="9.3" cy="8.5" r="1.6"/><circle cx="14.6" cy="8.5" r="1.6"/><circle cx="20" cy="15" r="1.6"/><path d="M5.2 13.6 8.2 10M10.9 8.5h2.1M15.8 10l3 3.6" stroke-dasharray="1.2 2"/></symbol>
+    <symbol id="i-drum" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="8" ry="3"/><path d="M4 9v7c0 1.7 3.6 3 8 3s8-1.3 8-3V9"/><path d="m7 11.6 2 7M17 11.6l-2 7M3.5 3.5l6 5M20.5 3.5l-6 5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 18.5 3.5 21l.6-4A8 8 0 1 1 8 19.5"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01" stroke-width="2.4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20Z"/><path d="M6.5 12.5h3l1.3-2.2 2 4 1.2-1.8h3.5"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 4.5v15M12 6.5a3 3 0 0 0-5.6-1.4A3 3 0 0 0 4 9a3 3 0 0 0 .5 5 3 3 0 0 0 3 4.2 2.7 2.7 0 0 0 4.5 1.3M12 6.5a3 3 0 0 1 5.6-1.4A3 3 0 0 1 20 9a3 3 0 0 1-.5 5 3 3 0 0 1-3 4.2 2.7 2.7 0 0 1-4.5 1.3"/><path d="M8.5 9.5a2 2 0 0 1 1.8 1.6M15.5 13.5a2 2 0 0 1-1.8-1.6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><rect x="2.8" y="8.2" width="18.4" height="7.6" rx="3.8" transform="rotate(-35 12 12)"/><path d="m9.2 8 5.6 8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19L12 3.5Z"/><path d="M12 10v4.5M12 17.2v.01" stroke-width="2.2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7.5 15 3.5-4 3 2.5L19 8"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 6M18 14.2a5.7 5.7 0 0 1 3 5.3"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="14" r="2.2"/><circle cx="12" cy="8" r="2.2"/><circle cx="19" cy="15.5" r="2.2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  </svg>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar" data-topbar>
+    <div class="topbar__inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M6 38c6.5-11 11-11 17.5 0S35 49 41.5 38 52.5 27 58 38" /><path d="M6 26c6.5-11 11-11 17.5 0S35 37 41.5 26 52.5 15 58 26" /></svg>
+        </span>
+        <span class="brand__text">BUC <span>Music&nbsp;Therapy</span></span>
+      </a>
+      <nav class="switch" aria-label="Site sections" data-switch>
+        <a class="switch__opt is-active" href="#science" data-half="science" aria-current="true">
+          <span class="switch__num">1</span><span class="switch__long">Explore the Science</span><span class="switch__short">Science</span>
+        </a>
+        <a class="switch__opt" href="#lab" data-half="lab">
+          <span class="switch__num">2</span><span class="switch__long">Interactive Therapy Lab</span><span class="switch__short">Therapy Lab</span>
+        </a>
+        <span class="switch__thumb" aria-hidden="true"></span>
+      </nav>
+    </div>
+    <div class="topbar__progress" aria-hidden="true"><span data-progress></span></div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <canvas class="hero__waves" data-hero-waves aria-hidden="true"></canvas>
+      <div class="hero__inner wrap">
+        <p class="kicker reveal" style="--i:0"><span>Neuropsychiatric Pharmacy Project</span><span class="kicker__dot" aria-hidden="true">•</span><span>Badr University in Cairo</span></p>
+        <h1 class="hero__title reveal" id="hero-title" style="--i:1">
+          <span class="hero__line">Targeted Music Therapy Protocols in</span>
+          <span class="hero__accent">Post-Ischemic Stroke Dementia</span>
+        </h1>
+        <p class="hero__lede reveal" style="--i:2">The interactive companion to our poster. See how three music-based therapies engage the brain after a left MCA stroke, then listen, sing, tap and play each one yourself.</p>
+        <div class="hero__ctas reveal" style="--i:3">
+          <a class="btn btn--primary" href="#science">
+            <span class="btn__num">1</span> Explore the Science
+            <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#lab">
+            <span class="btn__num">2</span> Try Interactive Lab
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+        <dl class="hero__facts reveal" style="--i:4">
+          <div><dt>Up to</dt><dd><span class="num">30%</span> develop post-stroke dementia</dd></div>
+          <div><dt>Targeted</dt><dd><span class="num">3</span> music therapy modalities</dd></div>
+          <div><dt>Follow-up</dt><dd><span class="num">12</span>-week MoCA &amp; NPI review</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================================================= -->
+    <!-- ============ PART 1: EXPLORE THE SCIENCE ========= -->
+    <!-- ================================================= -->
+    <div class="half half--science" id="science" data-half-section="science">
+      <div class="half__banner wrap">
+        <span class="half__tag"><span class="half__num">1</span> Explore the Science</span>
+        <span class="half__rule" aria-hidden="true"></span>
+      </div>
+
+      <!-- 01 · BRAIN -->
+      <section class="chapter" id="brain" aria-labelledby="brain-title">
+        <div class="wrap">
+          <header class="chapter__head reveal">
+            <p class="eyebrow"><span class="eyebrow__num">01</span> Neurobiological Rationale</p>
+            <h2 class="chapter__title" id="brain-title">One stroke, three routes back to the brain’s intact music networks</h2>
+            <p class="chapter__lede">Switch between the stroke deficit and each therapy to see which brain networks it engages.</p>
+          </header>
+
+          <div class="brain" data-brain>
+            <div class="seg brain__modes" role="tablist" aria-label="Brain map mode" data-seg="brain">
+              <button class="seg__opt" role="tab" aria-selected="true" data-value="baseline" type="button">Stroke deficit</button>
+              <button class="seg__opt" role="tab" aria-selected="false" data-value="pml" type="button">PML</button>
+              <button class="seg__opt" role="tab" aria-selected="false" data-value="mit" type="button">MIT</button>
+              <button class="seg__opt" role="tab" aria-selected="false" data-value="mst" type="button">Active MST</button>
+              <span class="seg__thumb" aria-hidden="true"></span>
+            </div>
+
+            <div class="brain__grid">
+              <figure class="brain__figure">
+                <div class="brain__stage" data-brain-stage role="img" aria-label="Schematic brain map"></div>
+                <figcaption class="brain__legend">
+                  <span class="key key--lesion">Ischemic core / damaged</span>
+                  <span class="key key--glow">Activated / recruited</span>
+                  <span class="key key--gold">Music memory &amp; dopamine</span>
+                </figcaption>
+              </figure>
+
+              <div class="brain__panel" role="tabpanel" aria-live="polite" data-brain-panel>
+                <!-- Baseline -->
+                <article class="mode-card" data-mode-card="baseline">
+                  <p class="mode-card__tag mode-card__tag--lesion">Baseline</p>
+                  <h3 class="mode-card__title">Left MCA Occlusion <span>Ischemic Stroke Core</span></h3>
+                  <p class="mode-card__text">A left middle cerebral artery (MCA) occlusion damages the left hemisphere’s language and motor territory. In the clinical case, post-stroke vascular dementia follows the <strong>classic onset within 3–6 mo of focal ischemic stroke</strong>.</p>
+                  <p class="mode-card__sub">Presenting deficits in the case</p>
+                  <ul class="chips">
+                    <li>Impaired short-term memory</li>
+                    <li>Anomia &amp; expressive aphasia</li>
+                    <li>Poor attention / executive dysfunction</li>
+                    <li>BPSD peaking in early evening</li>
+                  </ul>
+                </article>
+                <!-- PML -->
+                <article class="mode-card" data-mode-card="pml" hidden>
+                  <p class="mode-card__tag mode-card__tag--gold">PML · Receptive</p>
+                  <h3 class="mode-card__title"><span class="arrow-lead">→</span> Agitation, anxiety, depression &amp; memory recall</h3>
+                  <p class="mode-card__text">Intact musical memory networks (<strong>SMA &amp; anterior cingulate</strong>) activate the <strong class="hl-glow">hippocampus &amp; limbic system</strong>, boosting <strong class="hl-gold">mesolimbic dopamine</strong>.</p>
+                  <ol class="steps" data-steps></ol>
+                  <a class="link-cta" href="#lab-pml">Try the PML listening station <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </article>
+                <!-- MIT -->
+                <article class="mode-card" data-mode-card="mit" hidden>
+                  <p class="mode-card__tag">MIT · Melodic</p>
+                  <h3 class="mode-card__title"><span class="arrow-lead">→</span> Expressive aphasia &amp; communication frustration</h3>
+                  <p class="mode-card__text">Bypasses damaged left-hemisphere speech centers; recruits <strong class="hl-glow">Right Broca’s area</strong> via neuroplasticity.</p>
+                  <ol class="steps" data-steps></ol>
+                  <details class="learn">
+                    <summary>Learn more</summary>
+                    <p>In MIT, the therapist taps the patient’s <em>left</em> hand once per syllable. This rhythmic tapping is thought to engage right-hemisphere sensorimotor regions that support the sung phrase.<a class="cite" href="#ref-schlaug">[3]</a></p>
+                  </details>
+                  <a class="link-cta" href="#lab-mit">Try the MIT trainer <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </article>
+                <!-- MST -->
+                <article class="mode-card" data-mode-card="mst" hidden>
+                  <p class="mode-card__tag">Active MST · Percussion</p>
+                  <h3 class="mode-card__title"><span class="arrow-lead">→</span> Executive dysfunction &amp; poor attention</h3>
+                  <p class="mode-card__text">Promotes <strong class="hl-glow">functional reorganization</strong> of frontoparietal attention networks, improving working memory &amp; sensorimotor integration.</p>
+                  <ol class="steps" data-steps></ol>
+                  <a class="link-cta" href="#lab-mst">Play the percussion pads <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </article>
+                <div class="brain__controls">
+                  <button class="btn-icon" type="button" data-brain-replay aria-label="Replay animation">
+                    <svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg><span>Replay</span>
+                  </button>
+                  <p class="brain__note">Schematic, not to scale. Deep structures are projected onto the view.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · CLINICAL CHALLENGE -->
+      <section class="chapter" id="challenge" aria-labelledby="challenge-title">
+        <div class="wrap">
+          <header class="chapter__head reveal">
+            <p class="eyebrow"><span class="eyebrow__num">02</span> The Clinical Challenge</p>
+            <h2 class="chapter__title" id="challenge-title">After the stroke, the struggle that follows</h2>
+          </header>
+
+          <div class="stat" data-stat>
+            <div class="stat__figure reveal">
+              <p class="stat__num"><span class="stat__upto">Up<br />to</span><span class="num" data-count-to="30">0</span><span class="stat__pct">%</span></p>
+              <p class="stat__text">of stroke survivors develop <strong>Post-Stroke Dementia</strong>.</p>
+            </div>
+            <div class="dots reveal" data-dots role="img" aria-label="Of 100 stroke survivors, up to 30 develop post-stroke dementia">
+              <p class="dots__caption"><span class="num">Up to 3</span> in every 10 survivors</p>
+            </div>
+          </div>
+
+          <p class="subhead reveal">Four core symptoms <span>Tap a symptom to see how the protocol responds</span></p>
+          <ul class="symptoms" data-symptoms>
+            <li class="symptom reveal" style="--i:0">
+              <button class="symptom__btn" type="button" aria-expanded="false">
+                <span class="symptom__art" aria-hidden="true">
+                  <svg viewBox="0 0 96 72" class="vig vig--sundown">
+                    <defs><linearGradient id="sky-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B5F82"/><stop offset="1" stop-color="#E8C27A" stop-opacity=".55"/></linearGradient></defs>
+                    <rect class="vig-sky" x="0" y="0" width="96" height="72" rx="10" fill="url(#sky-g)"/>
+                    <rect class="vig-night" x="0" y="0" width="96" height="72" rx="10" fill="#0A2239"/>
+                    <circle class="vig-sun" cx="48" cy="40" r="11" fill="#E8C27A"/>
+                    <path class="vig-moon" d="M70 16a8 8 0 1 0 8 10 6.4 6.4 0 0 1-8-10Z" fill="#C8DCE9"/>
+                    <rect x="0" y="50" width="96" height="22" fill="#0A2239"/>
+                    <path d="M0 50h96" stroke="#6EACC9" stroke-width="1.5"/>
+                    <path class="vig-ripple" d="M18 60c6-4 12 4 18 0s12 4 18 0 12 4 18 0" fill="none" stroke="#FF9E8F" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="symptom__body">
+                  <span class="symptom__name">Sundowning</span>
+                  <span class="symptom__def">Increased confusion, agitation &amp; restlessness in the evening.</span>
+                </span>
+                <svg class="ico symptom__toggle" aria-hidden="true"><use href="#i-plus"/></svg>
+              </button>
+              <div class="symptom__more">
+                <div>
+                  <p><strong>Protocol response:</strong> Evening Receptive PML, 45–60 min daily, started <strong>1 hr pre-sunset</strong> to prevent evening sundowning &amp; agitation.</p>
+                  <a class="link-cta" href="#lab-sundowning">Open the sundowning timing simulator <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </li>
+            <li class="symptom reveal" style="--i:1">
+              <button class="symptom__btn" type="button" aria-expanded="false">
+                <span class="symptom__art" aria-hidden="true">
+                  <svg viewBox="0 0 96 72" class="vig vig--aphasia">
+                    <path d="M14 12h68a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H38l-12 10v-10H14a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8Z" fill="#133E62" stroke="#6EACC9" stroke-width="1.5"/>
+                    <text x="16" y="37" class="vig-word">I want</text>
+                    <g class="vig-letters">
+                      <text x="56" y="37" class="vig-l" style="--d:0">w</text>
+                      <text x="65" y="37" class="vig-l" style="--d:1">a</text>
+                      <text x="72" y="37" class="vig-l" style="--d:2">t</text>
+                      <text x="77" y="37" class="vig-l" style="--d:3">?</text>
+                    </g>
+                    <path class="vig-gap" d="M56 42h24" stroke="#FF9E8F" stroke-width="1.6" stroke-dasharray="3 3"/>
+                  </svg>
+                </span>
+                <span class="symptom__body">
+                  <span class="symptom__name">Aphasia</span>
+                  <span class="symptom__def">Difficulty in communication (speaking, understanding, or word-finding).</span>
+                </span>
+                <svg class="ico symptom__toggle" aria-hidden="true"><use href="#i-plus"/></svg>
+              </button>
+              <div class="symptom__more">
+                <div>
+                  <p><strong>Protocol response:</strong> Morning MIT, singing functional phrases like “I want water” to engage speech retrieval. The case also presents with <strong>Anomia (word-finding difficulty)</strong>.</p>
+                  <a class="link-cta" href="#lab-mit">Try the MIT trainer <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </li>
+            <li class="symptom reveal" style="--i:2">
+              <button class="symptom__btn" type="button" aria-expanded="false">
+                <span class="symptom__art" aria-hidden="true">
+                  <svg viewBox="0 0 96 72" class="vig vig--agitation">
+                    <rect x="0" y="0" width="96" height="72" rx="10" fill="#133E62"/>
+                    <path class="vig-jag" d="M6 36l6-14 6 26 6-30 6 34 6-28 6 22 6-26 6 30 6-22 6 18 6-24 6 20 6-12" fill="none" stroke="#FF9E8F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                    <path class="vig-calm" d="M6 36c7-10 14-10 21 0s14 10 21 0 14-10 21 0 14 10 21 0" fill="none" stroke="#8CF3F8" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="symptom__body">
+                  <span class="symptom__name">Agitation</span>
+                  <span class="symptom__def">Restlessness, anxiety, or behavioral distress.</span>
+                </span>
+                <svg class="ico symptom__toggle" aria-hidden="true"><use href="#i-plus"/></svg>
+              </button>
+              <div class="symptom__more">
+                <div>
+                  <p><strong>Protocol response:</strong> Receptive PML targets agitation, anxiety, depression &amp; memory recall as a <strong>non-pharmacological first-line approach</strong> for suitable behavioral symptoms.</p>
+                  <a class="link-cta" href="#lab-pml">Try the PML listening station <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </li>
+            <li class="symptom reveal" style="--i:3">
+              <button class="symptom__btn" type="button" aria-expanded="false">
+                <span class="symptom__art" aria-hidden="true">
+                  <svg viewBox="0 0 96 72" class="vig vig--memory">
+                    <rect x="0" y="0" width="96" height="72" rx="10" fill="#133E62"/>
+                    <path d="M12 40h72" stroke="#4986A7" stroke-width="1.5" stroke-dasharray="2 4"/>
+                    <circle cx="16" cy="40" r="6" fill="#6EACC9"/>
+                    <circle cx="32" cy="40" r="6" fill="#6EACC9"/>
+                    <circle cx="48" cy="40" r="6" fill="#6EACC9"/>
+                    <circle class="vig-fade" style="--d:0" cx="64" cy="40" r="6" fill="#E8C27A"/>
+                    <circle class="vig-fade" style="--d:1" cx="80" cy="40" r="6" fill="#E8C27A"/>
+                    <text x="12" y="60" class="vig-cap">past</text>
+                    <text x="64" y="60" class="vig-cap">recent</text>
+                  </svg>
+                </span>
+                <span class="symptom__body">
+                  <span class="symptom__name">Memory Loss</span>
+                  <span class="symptom__def">Difficulty recalling recent events or information.</span>
+                </span>
+                <svg class="ico symptom__toggle" aria-hidden="true"><use href="#i-plus"/></svg>
+              </button>
+              <div class="symptom__more">
+                <div>
+                  <p><strong>Protocol response:</strong> Familiar, autobiographically relevant songs (PML) target memory recall; the case’s profile includes <strong>impaired short-term memory</strong>.</p>
+                  <a class="link-cta" href="#lab-memory">Play the memory card match <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 03 · MODALITIES -->
+      <section class="chapter" id="modalities" aria-labelledby="modalities-title">
+        <div class="wrap">
+          <header class="chapter__head reveal">
+            <p class="eyebrow"><span class="eyebrow__num">03</span> Three Targeted Modalities</p>
+            <h2 class="chapter__title" id="modalities-title">Listen, sing, play: matched to each deficit</h2>
+          </header>
+
+          <div class="modal-compare" data-modalities>
+            <div class="seg" role="tablist" aria-label="Choose a modality" data-seg="modality">
+              <button class="seg__opt" role="tab" aria-selected="true" data-value="pml" type="button">Receptive PML</button>
+              <button class="seg__opt" role="tab" aria-selected="false" data-value="mit" type="button">MIT</button>
+              <button class="seg__opt" role="tab" aria-selected="false" data-value="mst" type="button">Active MST</button>
+              <span class="seg__thumb" aria-hidden="true"></span>
+            </div>
+
+            <div class="modality-panels" role="tabpanel">
+              <article class="modality" data-modality="pml">
+                <div class="modality__vis" aria-hidden="true">
+                  <svg viewBox="0 0 240 150" class="mvis mvis--pml">
+                    <g class="mvis-rings"><circle cx="120" cy="78" r="30"/><circle cx="120" cy="78" r="30"/><circle cx="120" cy="78" r="30"/></g>
+                    <use href="#i-headphones" x="96" y="54" width="48" height="48" class="mvis-icon"/>
+                  </svg>
+                </div>
+                <div class="modality__body">
+                  <h3 class="modality__name">Receptive PML</h3>
+                  <p class="modality__full">Personalized Music Listening</p>
+                  <p class="modality__desc">Passive listening to familiar, autobiographically relevant songs tailored by age.</p>
+                  <dl class="modality__ages">
+                    <div><dt>Older adults</dt><dd>1970s–80s youth favorites</dd></div>
+                    <div><dt>Younger patients</dt><dd>familiar contemporary songs</dd></div>
+                  </dl>
+                  <a class="btn btn--primary btn--sm" href="#lab-pml">Hear the age-tailored demo <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+              </article>
+              <article class="modality" data-modality="mit" hidden>
+                <div class="modality__vis" aria-hidden="true">
+                  <svg viewBox="0 0 240 150" class="mvis mvis--mit">
+                    <path d="M20 52h200M20 98h200" class="mvis-staff"/>
+                    <text x="12" y="44" class="mvis-lbl">HIGH</text><text x="12" y="118" class="mvis-lbl">LOW</text>
+                    <g class="mvis-syl">
+                      <g style="--d:0"><circle cx="48" cy="98" r="11"/><text x="48" y="134">I</text></g>
+                      <g style="--d:1"><circle cx="100" cy="52" r="11"/><text x="100" y="134">want</text></g>
+                      <g style="--d:2"><circle cx="152" cy="52" r="11"/><text x="152" y="134">wa</text></g>
+                      <g style="--d:3"><circle cx="200" cy="98" r="11"/><text x="200" y="134">ter</text></g>
+                    </g>
+                  </svg>
+                </div>
+                <div class="modality__body">
+                  <h3 class="modality__name">MIT</h3>
+                  <p class="modality__full">Melodic Intonation Therapy</p>
+                  <p class="modality__desc">Using musical pitch &amp; rhythm to turn speech into singing for post-stroke aphasia.</p>
+                  <p class="modality__eg">e.g., Singing functional phrases like “I want water”</p>
+                  <a class="btn btn--primary btn--sm" href="#lab-mit">Sing it in the MIT trainer <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+              </article>
+              <article class="modality" data-modality="mst" hidden>
+                <div class="modality__vis" aria-hidden="true">
+                  <svg viewBox="0 0 240 150" class="mvis mvis--mst">
+                    <g class="mvis-beat" style="--d:0"><circle cx="56" cy="72" r="26"/><use href="#i-drum" x="40" y="56" width="32" height="32"/></g>
+                    <g class="mvis-beat" style="--d:1"><circle cx="120" cy="72" r="26"/><circle cx="114" cy="66" r="7" class="mvis-fill"/><path d="M118 72l10 14" class="mvis-line"/><circle cx="128" cy="64" r="5" class="mvis-fill"/></g>
+                    <g class="mvis-beat" style="--d:2"><circle cx="184" cy="72" r="26"/><path d="M172 80c4-10 8-14 12-14s8 6 10 10M176 66l4-8M186 62l2-8M194 66l4-6" class="mvis-line"/></g>
+                    <g class="mvis-ticks"><rect x="44" y="118" width="24" height="4" rx="2" style="--d:0"/><rect x="108" y="118" width="24" height="4" rx="2" style="--d:1"/><rect x="172" y="118" width="24" height="4" rx="2" style="--d:2"/></g>
+                  </svg>
+                </div>
+                <div class="modality__body">
+                  <h3 class="modality__name">Active MST</h3>
+                  <p class="modality__full">Music-Supported Therapy</p>
+                  <p class="modality__desc">Active rhythmic engagement using simple percussion or guided body percussion.</p>
+                  <p class="modality__eg">e.g., Hand drums, maracas, or rhythmic clapping</p>
+                  <a class="btn btn--primary btn--sm" href="#lab-mst">Play the percussion pads <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+              </article>
+            </div>
+
+            <div class="glance reveal" data-glance>
+              <p class="glance__title">At a glance</p>
+              <div class="glance__scroll">
+                <table class="glance__table">
+                  <thead>
+                    <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" data-col="pml">PML</th><th scope="col" data-col="mit">MIT</th><th scope="col" data-col="mst">Active MST</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Patient role</th><td data-col="pml">Passive listening</td><td data-col="mit">Singing phrases</td><td data-col="mst">Active playing</td></tr>
+                    <tr><th scope="row">Targets</th><td data-col="pml">Agitation, anxiety, depression &amp; memory recall</td><td data-col="mit">Expressive aphasia &amp; communication frustration</td><td data-col="mst">Executive dysfunction &amp; poor attention</td></tr>
+                    <tr><th scope="row">Brain network</th><td data-col="pml">SMA &amp; anterior cingulate → hippocampus, limbic, dopamine</td><td data-col="mit">Right Broca’s area via neuroplasticity</td><td data-col="mst">Frontoparietal attention networks</td></tr>
+                    <tr><th scope="row">In the case</th><td data-col="pml">Evening · 45–60 min daily</td><td data-col="mit">Morning · 30 min, 3×/wk</td><td data-col="mst">Morning · 30 min, 3×/wk</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · BENEFITS -->
+      <section class="chapter" id="benefits" aria-labelledby="benefits-title">
+        <div class="wrap">
+          <header class="chapter__head reveal">
+            <p class="eyebrow"><span class="eyebrow__num">04</span> Potential Therapeutic Benefits</p>
+            <h2 class="chapter__title" id="benefits-title">What the music may give back</h2>
+          </header>
+          <ul class="benefits" data-benefits>
+            <li class="benefit reveal" style="--i:0">
+              <span class="benefit__icon" aria-hidden="true"><svg class="ico"><use href="#i-chat"/></svg></span>
+              <h3 class="benefit__name">Communication Support</h3>
+              <p class="benefit__text">Support speech, word retrieval and interaction.</p>
+              <p class="benefit__links"><a class="tag tag--link" href="#lab-mit">MIT</a></p>
+            </li>
+            <li class="benefit reveal" style="--i:1">
+              <span class="benefit__icon" aria-hidden="true"><svg class="ico"><use href="#i-heart"/></svg></span>
+              <h3 class="benefit__name">Emotional Well-being</h3>
+              <p class="benefit__text">Support positive mood and emotional engagement.</p>
+              <p class="benefit__links"><a class="tag tag--link" href="#lab-pml">PML</a></p>
+            </li>
+            <li class="benefit reveal" style="--i:2">
+              <span class="benefit__icon" aria-hidden="true"><svg class="ico"><use href="#i-note"/></svg></span>
+              <h3 class="benefit__name">Relaxation &amp; Comfort</h3>
+              <p class="benefit__text">Promote relaxation and reduce distress when tolerated.</p>
+              <p class="benefit__links"><a class="tag tag--link" href="#lab-pml">PML</a></p>
+            </li>
+            <li class="benefit reveal" style="--i:3">
+              <span class="benefit__icon" aria-hidden="true"><svg class="ico"><use href="#i-brain"/></svg></span>
+              <h3 class="benefit__name">Cognitive Engagement</h3>
+              <p class="benefit__text">Stimulate memory recall and attention.</p>
+              <p class="benefit__links"><a class="tag tag--link" href="#lab-pml">PML</a><a class="tag tag--link" href="#lab-mst">Active MST</a></p>
+            </li>
+          </ul>
+          <p class="footnote reveal">Tags show which modality targets each benefit, following the poster’s Neurobiological Rationale. Benefits are <em>potential</em> and depend on individual tolerance.</p>
+        </div>
+      </section>
+
+      <!-- 05 · CASE -->
+      <section class="chapter chapter--case" id="case" aria-labelledby="case-title">
+        <div class="wrap">
+          <header class="chapter__head reveal">
+            <p class="eyebrow"><span class="eyebrow__num">05</span> Clinical Case Protocol</p>
+            <h2 class="chapter__title" id="case-title">One patient, two daily windows</h2>
+          </header>
+
+          <div class="case">
+            <aside class="chart reveal" aria-label="Patient summary">
+              <p class="chart__id">68M • 6 Mo Post-Left MCA Ischemic Stroke</p>
+              <ul class="chart__tags"><li>Sundowning</li><li>Anomia</li><li>Poor Attention</li></ul>
+              <dl class="chart__dl">
+                <div>
+                  <dt>Patient &amp; Diagnosis</dt>
+                  <dd><strong>Moderate post-stroke vascular dementia</strong> (classic onset within 3–6 mo of focal ischemic stroke; delirium ruled out; limited pharmacologic benefit from <button class="term" type="button" data-term="cheis">ChEIs</button>/memantine).</dd>
+                </div>
+                <div>
+                  <dt>Presenting Profile</dt>
+                  <dd>Impaired short-term memory, <strong><button class="term" type="button" data-term="anomia">Anomia</button> (word-finding difficulty)</strong> &amp; expressive aphasia, poor attention/executive dysfunction, and <strong><button class="term" type="button" data-term="bpsd">BPSD</button> peaking in early evening (sundowning &amp; agitation)</strong>.</dd>
+                </div>
+              </dl>
+              <div class="term-pop" data-term-pop hidden role="note"></div>
+            </aside>
+
+            <div class="day" data-day>
+              <div class="seg seg--day" role="tablist" aria-label="Session time" data-seg="day">
+                <button class="seg__opt" role="tab" aria-selected="true" data-value="morning" type="button"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg> Morning</button>
+                <button class="seg__opt" role="tab" aria-selected="false" data-value="evening" type="button"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg> Evening</button>
+                <span class="seg__thumb" aria-hidden="true"></span>
+              </div>
+              <div class="day__sky" data-day-sky aria-hidden="true">
+                <span class="day__sun"></span><span class="day__moon"></span>
+                <span class="day__horizon"></span>
+              </div>
+              <div class="day__panels" role="tabpanel" aria-live="polite">
+                <article class="session" data-session="morning">
+                  <p class="session__when"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg> Morning • 30 min, 3×/wk</p>
+                  <p class="session__what"><strong>Active MST</strong> (hand drums, maracas &amp; rhythmic clapping) + <strong>MIT</strong> (singing functional phrases like “I want water”) to engage attention, motor rhythm &amp; speech retrieval.</p>
+                  <div class="session__mods"><a class="tag tag--link" href="#lab-mst">Active MST</a><a class="tag tag--link" href="#lab-mit">MIT</a></div>
+                </article>
+                <article class="session" data-session="evening" hidden>
+                  <p class="session__when"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg> Evening • 45–60 min daily (1 hr pre-sunset)</p>
+                  <p class="session__what"><strong>Receptive PML</strong> (familiar 1970s–80s youth favorites via headphones) to prevent evening sundowning &amp; agitation.</p>
+                  <div class="session__mods"><a class="tag tag--link" href="#lab-pml">Receptive PML</a><a class="tag tag--link" href="#lab-sundowning">Timing simulator</a></div>
+                </article>
+              </div>
+
+              <div class="clock24" data-clock24>
+                <div class="clock24__track" aria-hidden="true">
+                  <span class="clock24__night clock24__night--am" data-night-am></span>
+                  <span class="clock24__night clock24__night--pm" data-night-pm></span>
+                  <span class="clock24__window" data-bpsd></span>
+                  <span class="clock24__block clock24__block--am" data-block-am></span>
+                  <span class="clock24__block clock24__block--pm" data-block-pm></span>
+                  <span class="clock24__sunset" data-sunset-mark></span>
+                </div>
+                <div class="clock24__scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+                <p class="clock24__note" data-sunset-note>Evening PML starts 1 hr before sunset, ahead of the early-evening BPSD peak.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="followup reveal" data-followup>
+            <div class="followup__head">
+              <p class="followup__title"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg> Clinical Follow-Up</p>
+              <p class="followup__text">Evaluate objective cognitive &amp; behavioral response at <strong>12 weeks</strong> (<strong>MoCA</strong> &amp; <strong>NPI</strong>) while minimizing sedative/antipsychotic exposure.</p>
+            </div>
+            <div class="weeks" data-weeks aria-hidden="true"></div>
+            <dl class="followup__stats">
+              <div><dt>Morning sessions</dt><dd><span class="num" data-count-to="36">0</span> <small>3×/wk × 12 wk</small></dd></div>
+              <div><dt>Evening sessions</dt><dd><span class="num" data-count-to="84">0</span> <small>daily × 12 wk</small></dd></div>
+              <div><dt>Re-assessment</dt><dd><span class="num">Wk 12</span> <small>MoCA &amp; NPI</small></dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 · PHARMACIST -->
+      <section class="chapter" id="pharmacist" aria-labelledby="pharm-title">
+        <div class="wrap">
+          <header class="chapter__head reveal">
+            <p class="eyebrow"><span class="eyebrow__num eyebrow__num--rx">Rx</span> Clinical Pharmacist Role</p>
+            <h2 class="chapter__title" id="pharm-title">Fewer sedatives, more music, measured outcomes</h2>
+          </header>
+
+          <div class="pharm" data-pharm>
+            <div class="role-tabs" role="tablist" aria-label="Pharmacist roles" data-roles>
+              <button class="role-tab" role="tab" aria-selected="true" data-value="deprescribing" type="button"><svg class="ico" aria-hidden="true"><use href="#i-pill"/></svg>Deprescribing</button>
+              <button class="role-tab" role="tab" aria-selected="false" data-value="personalization" type="button"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg>Personalization</button>
+              <button class="role-tab" role="tab" aria-selected="false" data-value="counseling" type="button"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Counseling</button>
+              <button class="role-tab" role="tab" aria-selected="false" data-value="monitoring" type="button"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Monitoring</button>
+            </div>
+
+            <div class="role-panels" role="tabpanel">
+              <!-- Deprescribing -->
+              <article class="role" data-role="deprescribing">
+                <p class="role__lead"><strong>PML is a non-pharmacological first-line approach for suitable behavioral symptoms.</strong> Avoid/taper antipsychotics &amp; benzodiazepines to mitigate <span class="bbw">FDA Black Box Warning</span> risks, worsening cognition, and falls.</p>
+                <div class="deprx" data-deprx>
+                  <p class="deprx__prompt">Pick a drug class to see why it is tapered:</p>
+                  <div class="deprx__classes">
+                    <button class="drug" type="button" data-drug="antipsychotics" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pill"/></svg>Antipsychotics</button>
+                    <button class="drug" type="button" data-drug="benzodiazepines" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pill"/></svg>Benzodiazepines</button>
+                  </div>
+                  <div class="deprx__stage" data-deprx-stage aria-live="polite">
+                    <div class="deprx__empty">
+                      <span class="deprx__pill" aria-hidden="true"><svg class="ico"><use href="#i-pill"/></svg></span>
+                      <span class="deprx__arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+                      <span class="deprx__note" aria-hidden="true"><svg class="ico"><use href="#i-note"/></svg></span>
+                      <p>From sedation to music: the pharmacist’s deprescribing path.</p>
+                    </div>
+                    <div class="deprx__card" data-drug-card="antipsychotics" hidden>
+                      <p class="deprx__bbw"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg> FDA Black Box Warning</p>
+                      <p class="deprx__warn">Increased mortality in elderly patients with dementia-related psychosis: about 1.6–1.7× the placebo rate in pooled trials (FDA, 2005; extended to conventional antipsychotics in 2008).<a class="cite" href="#ref-fda-ap">[4]</a></p>
+                      <ul class="deprx__risks">
+                        <li>Worsening cognition</li>
+                        <li>Falls</li>
+                      </ul>
+                    </div>
+                    <div class="deprx__card" data-drug-card="benzodiazepines" hidden>
+                      <p class="deprx__bbw"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg> FDA Black Box Warning</p>
+                      <p class="deprx__warn">Risks of abuse, misuse, addiction, physical dependence and withdrawal reactions (FDA class-wide update, 2020).<a class="cite" href="#ref-fda-bzd">[5]</a></p>
+                      <ul class="deprx__risks">
+                        <li>Not a first choice for agitation or delirium in older adults<a class="cite" href="#ref-choosing">[6]</a></li>
+                        <li>Worsening cognition</li>
+                        <li>Falls</li>
+                      </ul>
+                    </div>
+                    <div class="deprx__taper" data-taper hidden>
+                      <button class="btn btn--gold btn--sm" type="button" data-taper-btn>Apply taper → first-line PML</button>
+                      <div class="deprx__result" data-taper-result hidden>
+                        <svg class="check-draw" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="m15 27 7.5 7.5L37.5 19"/></svg>
+                        <div>
+                          <p><strong>Tapered, not stopped abruptly.</strong> Gradual dose reduction limits withdrawal reactions.<a class="cite" href="#ref-fda-bzd">[5]</a></p>
+                          <p>Behavioral symptoms are met first with <strong>personalized music listening</strong>, timed 1 hr pre-sunset.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Personalization -->
+              <article class="role" data-role="personalization" hidden>
+                <p class="role__lead"><strong>Personalization:</strong> Optimizing timing (1 hr pre-sundowning), volume &amp; tempo to prevent sensory overstimulation.</p>
+                <div class="dials">
+                  <div class="dial"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><p class="dial__k">Timing</p><p class="dial__v">1 hr pre-sundowning</p></div>
+                  <div class="dial"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg><p class="dial__k">Volume</p><p class="dial__v">Comfortable, never loud</p></div>
+                  <div class="dial"><svg class="ico" aria-hidden="true"><use href="#i-note"/></svg><p class="dial__k">Tempo</p><p class="dial__v">Calm, not stimulating</p></div>
+                </div>
+                <details class="learn">
+                  <summary>Learn more</summary>
+                  <p>Evidence-based guidance for individualized music recommends starting the music at least 30 minutes before the person’s usual peak in agitation.<a class="cite" href="#ref-gerdner">[7]</a> Slower tempos tend to lower arousal; there is no single validated tempo or volume threshold, so settings are tailored to the individual.</p>
+                </details>
+                <a class="link-cta" href="#lab-sundowning">Tune timing, volume &amp; tempo in the simulator <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </article>
+
+              <!-- Counseling -->
+              <article class="role" data-role="counseling" hidden>
+                <p class="role__lead"><strong>Counseling:</strong> Educating family on personalized playlist curation &amp; behavioral triggers.</p>
+                <ol class="counsel">
+                  <li><span class="num">1</span><div><strong>Curate</strong><p>Build the playlist with family: familiar, autobiographically relevant songs (1970s–80s youth favorites for this 68-year-old patient).</p></div></li>
+                  <li><span class="num">2</span><div><strong>Notice triggers</strong><p>Watch for the behavioral triggers that precede evening agitation.</p></div></li>
+                  <li><span class="num">3</span><div><strong>Time it</strong><p>Start the evening session 1 hr pre-sunset, via headphones.</p></div></li>
+                </ol>
+              </article>
+
+              <!-- Monitoring -->
+              <article class="role" data-role="monitoring" hidden>
+                <p class="role__lead"><strong>Monitoring:</strong> Tracking outcomes with <strong>MoCA</strong> (Montreal Cognitive Assessment) &amp; <strong>NPI</strong> (Neuropsychiatric Inventory).</p>
+                <div class="scales">
+                  <div class="scale" data-scale="moca">
+                    <p class="scale__name">MoCA <span>Cognition</span></p>
+                    <div class="scale__bar"><span class="scale__fill"></span><span class="scale__mark" style="--at:86.67%"><span>26</span></span></div>
+                    <p class="scale__ends"><span>0</span><span>30</span></p>
+                    <p class="scale__dir"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>Higher is better. A 30-point screen; a score of 26 or more is commonly considered normal.<a class="cite" href="#ref-moca">[8]</a></span></p>
+                  </div>
+                  <div class="scale scale--npi" data-scale="npi">
+                    <p class="scale__name">NPI <span>Behavior</span></p>
+                    <div class="scale__bar"><span class="scale__fill"></span></div>
+                    <p class="scale__ends"><span>0</span><span>144</span></p>
+                    <p class="scale__dir"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>Lower is better. Caregiver-rated across 12 domains (frequency × severity).<a class="cite" href="#ref-npi">[9]</a></span></p>
+                  </div>
+                </div>
+                <p class="footnote">Evaluated at baseline and at 12 weeks.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <div class="card">
-      <div class="card-tag">Modality 2 • Melodic Intonation Therapy</div>
-      <h2>MIT</h2>
-      <p>Transforming functional daily phrases (e.g., "I want water") into simple singing for aphasia recovery.</p>
-      <div class="audio-slot">Audio sample will be added here</div>
+    <!-- ================================================= -->
+    <!-- ============ PART 2: INTERACTIVE LAB ============= -->
+    <!-- ================================================= -->
+    <div class="half half--lab" id="lab" data-half-section="lab">
+      <div class="half__banner wrap">
+        <span class="half__tag"><span class="half__num">2</span> Interactive Therapy Lab</span>
+        <span class="half__rule" aria-hidden="true"></span>
+      </div>
+      <section class="chapter" aria-labelledby="lab-title">
+        <div class="wrap">
+          <header class="chapter__head reveal">
+            <p class="eyebrow"><span class="eyebrow__num">Lab</span> Hands-on</p>
+            <h2 class="chapter__title" id="lab-title">Hear it, sing it, play it</h2>
+            <p class="chapter__lede">Live audio demos for all three modalities, plus cognitive exercises built around the clinical case.</p>
+          </header>
+          <ul class="lab-index">
+            <li id="lab-pml" class="lab-card reveal" style="--i:0"><span class="lab-card__k">Demo A</span><strong>Receptive PML listening station</strong><span class="soon">In the next build</span></li>
+            <li id="lab-mit" class="lab-card reveal" style="--i:1"><span class="lab-card__k">Demo B</span><strong>MIT trainer + left-hand tap pad</strong><span class="soon">In the next build</span></li>
+            <li id="lab-mst" class="lab-card reveal" style="--i:2"><span class="lab-card__k">Demo C</span><strong>Active MST percussion pads</strong><span class="soon">In the next build</span></li>
+            <li id="lab-memory" class="lab-card reveal" style="--i:3"><span class="lab-card__k">Game</span><strong>Memory card match</strong><span class="soon">In the next build</span></li>
+            <li id="lab-orbit" class="lab-card reveal" style="--i:4"><span class="lab-card__k">Game</span><strong>Orbiting spheres tracker</strong><span class="soon">In the next build</span></li>
+            <li id="lab-anomia" class="lab-card reveal" style="--i:5"><span class="lab-card__k">Case exercise</span><strong>Anomia word-finding &amp; cue trainer</strong><span class="soon">In the next build</span></li>
+            <li id="lab-sundowning" class="lab-card reveal" style="--i:6"><span class="lab-card__k">Case exercise</span><strong>Sundowning timing simulator</strong><span class="soon">In the next build</span></li>
+          </ul>
+        </div>
+      </section>
     </div>
+  </main>
 
-    <div class="card">
-      <div class="card-tag">Modality 3 • Music-Supported Therapy</div>
-      <h2>Active MST</h2>
-      <p>Rhythmic engagement with hand drums, maracas, and guided clapping to boost attention and motor timing.</p>
-      <div class="audio-slot">Audio sample will be added here</div>
+  <!-- ============ FOOTER / REFERENCES ============ -->
+  <footer class="footer" id="references">
+    <div class="wrap">
+      <div class="keyref">
+        <p class="eyebrow">Key Evidence Reference</p>
+        <p class="keyref__text">Fan et al. Effects of personalized music listening on post-stroke cognitive impairment: A randomized controlled trial. <em>Complementary Therapies in Clinical Practice</em>, 2024 (<a href="https://pubmed.ncbi.nlm.nih.gov/39098085/" target="_blank" rel="noopener">PMID: 39098085</a>).</p>
+        <details class="learn learn--light">
+          <summary>About this trial</summary>
+          <p>A randomized controlled trial in 34 patients with post-stroke cognitive impairment. After a three-month personalized music listening intervention, MoCA scores in the music group were higher than in the control group (p = 0.027), particularly for delayed recall and orientation. The sample was small, so the findings are preliminary.</p>
+        </details>
+      </div>
+
+      <details class="sources">
+        <summary>Supporting sources for the “Learn more” notes</summary>
+        <ol>
+          <li id="ref-fan">Fan et al., 2024. <a href="https://pubmed.ncbi.nlm.nih.gov/39098085/" target="_blank" rel="noopener">PubMed 39098085</a></li>
+          <li id="ref-norton">Norton A et al. Melodic Intonation Therapy: shared insights on how it is done and why it might help. <em>Ann N Y Acad Sci</em>, 2009. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2780359/" target="_blank" rel="noopener">PMC2780359</a></li>
+          <li id="ref-schlaug">Schlaug G, Marchina S, Norton A. From singing to speaking: why singing may lead to recovery of expressive language function in patients with Broca’s aphasia. <em>Music Perception</em>, 2008. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3010734/" target="_blank" rel="noopener">PMC3010734</a></li>
+          <li id="ref-fda-ap">FDA warning on antipsychotics in elderly patients with dementia (2005; extended to conventional agents in 2008). Summary: Huntzinger A. FDA warns against off-label use of antipsychotic drugs. <em>Am Fam Physician</em>, 2005. <a href="https://www.aafp.org/afp/2005/0601/p2205" target="_blank" rel="noopener">aafp.org</a></li>
+          <li id="ref-fda-bzd">FDA Drug Safety Communication: Boxed Warning updated to improve safe use of benzodiazepine drug class (2020). <a href="https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class" target="_blank" rel="noopener">fda.gov</a></li>
+          <li id="ref-choosing">American Geriatrics Society (Choosing Wisely): do not use benzodiazepines or other sedative-hypnotics in older adults as first-choice treatment for insomnia, agitation, or delirium. Reproduced in <em>Am Fam Physician</em>, 2023. <a href="https://www.aafp.org/pubs/afp/issues/2023/0900/benzodiazepine-use-disorder.pdf" target="_blank" rel="noopener">aafp.org</a></li>
+          <li id="ref-gerdner">Gerdner LA. Evidence-based guideline: individualized music for persons with dementia (5th ed., 2013). <a href="https://med.stanford.edu/sgec/Individualized-Music-in-Persons-with-ADRD.html" target="_blank" rel="noopener">Stanford SGEC overview</a>; primary trial: Gerdner LA, <em>Int Psychogeriatr</em>, 2000, <a href="https://pubmed.ncbi.nlm.nih.gov/10798453/" target="_blank" rel="noopener">PubMed 10798453</a></li>
+          <li id="ref-moca">Nasreddine ZS et al. The Montreal Cognitive Assessment, MoCA: a brief screening tool for mild cognitive impairment. <em>J Am Geriatr Soc</em>, 2005. <a href="https://pubmed.ncbi.nlm.nih.gov/15817019/" target="_blank" rel="noopener">PubMed 15817019</a></li>
+          <li id="ref-npi">Cummings JL. The Neuropsychiatric Inventory: assessing psychopathology in dementia patients. <em>Neurology</em>, 1997. <a href="https://pubmed.ncbi.nlm.nih.gov/9153155/" target="_blank" rel="noopener">PubMed 9153155</a></li>
+        </ol>
+      </details>
+
+      <div class="footer__base">
+        <p class="footer__project">Neuropsychiatric Pharmacy Project <span aria-hidden="true">•</span> Badr University in Cairo</p>
+        <p class="footer__disclaimer">Educational companion to a university poster. Not medical advice and not a diagnostic or treatment tool.</p>
+      </div>
     </div>
+  </footer>
 
-    <footer>
-      Key Reference: Fan et al., <em>Complementary Therapies in Clinical Practice</em>, 2024 (PMID: 39098085)
-    </footer>
-  </div>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

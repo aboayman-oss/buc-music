@@ -1,0 +1,283 @@
+/* ==========================================================
+   01 · Interactive brain map
+   ========================================================== */
+.brain__modes { max-width: 640px; margin-bottom: 20px; }
+.brain__modes[data-current='baseline'] { --thumb: var(--coral); }
+.brain__modes[data-current='pml'] { --thumb: var(--gold); }
+.brain__modes[data-current='mit'] { --thumb: var(--glow); }
+.brain__modes[data-current='mst'] { --thumb: var(--cyan-soft); }
+
+.brain__grid {
+  display: grid;
+  gap: clamp(18px, 3vw, 36px);
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .brain__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+}
+
+.brain__figure { margin: 0; }
+.brain__stage {
+  position: relative;
+  aspect-ratio: 400 / 456;
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(70% 60% at 50% 45%, rgba(43, 95, 130, 0.35), transparent 70%),
+    var(--surface-sunk);
+  border: 1px solid var(--line);
+  padding: clamp(6px, 2vw, 14px);
+  overflow: hidden;
+}
+.brain__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  margin-top: 14px;
+  font-size: var(--step--2);
+  color: var(--ink-3);
+}
+.key { display: inline-flex; align-items: center; gap: 7px; }
+.key::before { content: ''; width: 10px; height: 10px; border-radius: 50%; }
+.key--lesion::before { background: var(--coral); box-shadow: 0 0 10px var(--coral); }
+.key--glow::before { background: var(--glow); box-shadow: 0 0 10px var(--glow); }
+.key--gold::before { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+
+.brain__panel { min-height: 320px; }
+.mode-card {
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: var(--radius-l);
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}
+.mode-card__tag {
+  display: inline-block;
+  font-size: var(--step--2);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--glow);
+}
+.mode-card__tag--lesion { color: var(--coral); }
+.mode-card__tag--gold { color: var(--gold); }
+.mode-card__title {
+  margin-top: 10px;
+  font-size: var(--step-2);
+  line-height: 1.2;
+}
+.mode-card__title span:not(.arrow-lead) { display: block; font-size: 0.7em; color: var(--ink-3); margin-top: 4px; font-style: italic; }
+.arrow-lead { color: var(--gold); font-family: var(--font-sans); }
+.mode-card__text { margin-top: 12px; color: var(--ink-2); }
+.mode-card__sub {
+  margin: 18px 0 10px;
+  font-size: var(--step--2);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.hl-glow { color: var(--glow); }
+.hl-gold { color: var(--gold); }
+
+.steps { list-style: none; margin-top: 18px; display: grid; gap: 6px; }
+.step {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 12px 10px 10px;
+  border-radius: 12px;
+  text-align: left;
+  color: var(--ink-4);
+  font-size: var(--step--1);
+  line-height: 1.45;
+  border: 1px solid transparent;
+  transition: color var(--dur-ui) var(--ease-out), background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui);
+}
+.step__n {
+  display: grid; place-items: center;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 700;
+}
+.step.is-done { color: var(--ink-2); }
+.step.is-current {
+  color: var(--ink);
+  background: rgba(140, 243, 248, 0.07);
+  border-color: rgba(140, 243, 248, 0.25);
+}
+.step.is-current .step__n { background: var(--glow); border-color: var(--glow); color: var(--abyss); }
+[data-mode-card='pml'] .step.is-current { background: rgba(232, 194, 122, 0.08); border-color: rgba(232, 194, 122, 0.3); }
+[data-mode-card='pml'] .step.is-current .step__n { background: var(--gold); border-color: var(--gold); }
+
+.brain__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 14px;
+}
+.brain__note { font-size: var(--step--2); color: var(--ink-4); }
+
+.panel-enter { animation: panel-in 320ms var(--ease-out) both; }
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- SVG ---------- */
+.bsvg { width: 100%; height: 100%; overflow: visible; font-family: var(--font-sans); }
+.bsvg text {
+  font-size: 12.5px;
+  fill: var(--ink-2);
+  paint-order: stroke;
+  stroke: #081c2f;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.bsvg .t-strong { font-weight: 700; }
+.bsvg .t-lesion { fill: var(--coral); }
+.bsvg .t-glow { fill: var(--glow); }
+.bsvg .t-gold { fill: var(--gold-hi); }
+.bsvg .t-muted { fill: var(--ink-4); font-size: 10px; letter-spacing: 0.16em; }
+.bsvg .t-muted .t-strong { font-weight: 650; }
+.bsvg .leader { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.55; }
+.bsvg .t-lesion, .x-lesion-label, .x-brocaL-label { color: var(--coral); }
+.x-brocaR-label, .x-motorR-label, .x-strip-label, .x-reorg-label, .x-limbic { color: var(--glow); }
+.x-song, .x-sma, .x-acc, .x-da { color: var(--gold); }
+
+.view {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transition: opacity 420ms var(--ease-out), transform 520ms var(--ease-out);
+}
+.bsvg.v-sagittal .view--axial { opacity: 0; transform: scale(0.94); pointer-events: none; }
+.bsvg:not(.v-sagittal) .view--sagittal { opacity: 0; transform: translate(0, 14px) scale(1.05); pointer-events: none; }
+
+.hemi { fill: url(#bHemi); stroke: rgba(110, 172, 201, 0.55); stroke-width: 1.2; }
+.gyri { fill: none; stroke: rgba(166, 211, 230, 0.19); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.landmark { fill: none; stroke: rgba(166, 211, 230, 0.45); stroke-width: 1.6; stroke-linecap: round; }
+.strip { fill: none; stroke: rgba(140, 243, 248, 0.42); stroke-width: 22; stroke-linecap: round; transform-box: fill-box; transform-origin: center; }
+.cbl { fill: #174468; stroke: rgba(110, 172, 201, 0.6); stroke-width: 1.2; }
+.cbl-folia { fill: none; stroke: rgba(166, 211, 230, 0.34); stroke-width: 1; }
+.stem { fill: #10395a; stroke: rgba(110, 172, 201, 0.45); stroke-width: 1.1; }
+.cingulate { fill: none; stroke: rgba(166, 211, 230, 0.12); stroke-width: 14; stroke-linecap: round; }
+.cc { fill: none; stroke: rgba(166, 211, 230, 0.35); stroke-width: 11; stroke-linecap: round; }
+.thal { fill: rgba(166, 211, 230, 0.14); stroke: rgba(166, 211, 230, 0.3); }
+
+/* lesion */
+.lesion-ring { fill: none; stroke: var(--coral); stroke-width: 1.6; }
+.lesion-dot { fill: #fff3f0; }
+.xmark { fill: none; stroke: var(--coral); stroke-width: 2.4; stroke-linecap: round; }
+.x-brocaL .core { fill: var(--coral); }
+
+/* regions */
+.core { fill: #e9fdff; }
+.x-sma .sma-core { fill: var(--gold-hi); }
+.acc { fill: none; stroke: var(--gold); stroke-width: 13; stroke-linecap: round; opacity: 0.85; }
+.hippo { fill: none; stroke: var(--glow); stroke-width: 10; stroke-linecap: round; opacity: 0.9; }
+.amyg { fill: var(--glow); opacity: 0.9; }
+.vta { fill: var(--gold-hi); }
+.tap-ring { fill: none; stroke: var(--glow); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+
+/* links & flows */
+.link {
+  fill: none;
+  stroke: rgba(140, 243, 248, 0.55);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 900ms var(--ease-out);
+}
+.link--gold { stroke: rgba(232, 194, 122, 0.6); }
+.link--new { stroke: var(--glow); stroke-width: 2.6; }
+.flow {
+  fill: none;
+  stroke: var(--glow);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 7;
+  animation: flow-n 1.6s linear infinite;
+}
+.flow--gold { stroke: var(--gold-hi); }
+.particles {
+  fill: none;
+  stroke: var(--gold-hi);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 9;
+  animation: flow-n 1.1s linear infinite;
+}
+.particles--b { animation-duration: 1.4s; stroke-width: 4; }
+@keyframes flow-n { to { stroke-dashoffset: -14; } }
+.particles { animation-name: flow-p; }
+@keyframes flow-p { to { stroke-dashoffset: -18; } }
+
+/* visibility state machine */
+.x { opacity: 0; transition: opacity 460ms var(--ease-out); }
+
+.m-baseline .x-orient,
+.m-baseline .x-orient-lr,
+.m-baseline .x-lesion-label,
+.m-baseline .x-territory { opacity: 1; }
+.bsvg:not(.v-sagittal) .x-lesion { opacity: 1; }
+.m-mit .x-lesion, .m-mst .x-lesion { opacity: 0.55; }
+.m-mit .x-orient-lr, .m-mst .x-orient-lr { opacity: 1; }
+
+.m-mit.s1 .x-brocaL, .m-mit.s1 .x-brocaL-label { opacity: 1; }
+.m-mit.s2 .x-motorR, .m-mit.s2 .x-motorR-label { opacity: 1; }
+.m-mit.s3 .x-bypass { opacity: 1; }
+.m-mit.s3 .x-bypass.link { stroke-dashoffset: 0; }
+.m-mit.s4 .x-brocaR, .m-mit.s4 .x-brocaR-label { opacity: 1; }
+.m-mit.s4 .x-motorR-label { opacity: 0.35; }
+
+.m-mst.s1 .x-strip, .m-mst.s1 .x-strip-label { opacity: 1; }
+.m-mst.s2 .x-fp, .m-mst.s2 .x-fp-label { opacity: 1; }
+.m-mst.s2 .x-fp .link { stroke-dashoffset: 0; }
+.m-mst.s2 .x-strip-label { opacity: 0.35; }
+.m-mst.s3 .x-reorg, .m-mst.s3 .x-reorg-label { opacity: 1; }
+.m-mst.s3 .x-reorg .link { stroke-dashoffset: 0; }
+
+.v-sagittal .x-sag { opacity: 1; }
+.m-pml.s1 .x-song, .m-pml.s1 .x-sma, .m-pml.s1 .x-acc { opacity: 1; }
+.m-pml.s1 .x-song .link { stroke-dashoffset: 0; }
+.m-pml.s2 .x-limbic { opacity: 1; }
+.m-pml.s2 .x-limbic .link { stroke-dashoffset: 0; }
+.m-pml.s3 .x-da { opacity: 1; }
+.m-pml.s3 .x-da .link { stroke-dashoffset: 0; }
+
+/* loops (paused off screen) */
+.pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.6s ease-in-out infinite; }
+.pulse-soft { animation: pulse-soft 2.6s ease-in-out infinite; }
+@keyframes pulse-soft { 50% { opacity: 1; } }
+.beat { transform-box: fill-box; transform-origin: center; animation: beat 625ms var(--ease-out) infinite; }
+@keyframes beat {
+  0% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.72; }
+}
+.strip.beat { animation-name: beat-strip; }
+@keyframes beat-strip {
+  0% { stroke-opacity: 1; }
+  100% { stroke-opacity: 0.45; }
+}
+.tap-ring { animation: tap 1s var(--ease-out) infinite; }
+@keyframes tap {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.brain:not(.is-active) .bsvg * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse, .pulse-soft, .beat, .tap-ring, .flow, .particles { animation: none !important; }
+  .tap-ring { opacity: 0; }
+  .link { transition: none; }
+}
