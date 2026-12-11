@@ -4,19 +4,9 @@ import { loadKit } from '../audio/percussion.js';
 import { SongPlayer, SONGS } from '../audio/songs.js';
 import { initSeg } from '../core/seg.js';
 import { trackActive } from '../core/observe.js';
-import { motion, clamp, lerp } from '../core/motion.js';
+import { motion, clamp } from '../core/motion.js';
+import { comfortLoad, comfortZone } from './comfort.js';
 
-// Piecewise maps onto the comfort scale: 0–0.4 calming, 0.4–0.7 engaging, 0.7–1 over.
-const piece = (v, pts) => {
-  for (let i = 1; i < pts.length; i++) {
-    const [x0, y0] = pts[i - 1];
-    const [x1, y1] = pts[i];
-    if (v <= x1) return lerp(y0, y1, clamp((v - x0) / (x1 - x0), 0, 1));
-  }
-  return pts[pts.length - 1][1];
-};
-const TEMPO_PTS = [[56, 0], [80, 0.4], [110, 0.7], [140, 1]];
-const VOL_PTS = [[0, 0], [60, 0.4], [82, 0.7], [100, 1]];
 
 const ZONES = {
   calm: '<strong>Calming.</strong> Slow, soft listening suits the evening session, 1 hr before sundowning.',
@@ -62,8 +52,8 @@ export function initPML(root) {
   function updateComfort() {
     const bpm = Number(tempo.value);
     const v = Number(vol.value);
-    const pos = Math.max(piece(bpm, TEMPO_PTS), piece(v, VOL_PTS));
-    const z = pos < 0.4 ? 'calm' : pos < 0.7 ? 'engage' : 'over';
+    const pos = comfortLoad(v, bpm);
+    const z = comfortZone(pos);
     mark.style.setProperty('--pos', pos.toFixed(3));
     if (z !== zone) {
       zone = z;

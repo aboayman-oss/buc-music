@@ -15,6 +15,8 @@ const V = {
   er: [490, 1350, 1690],
   schwa: [520, 1450, 2450],
   a: [750, 1250, 2550], // diphthong start of /aɪ/
+  E: [530, 1840, 2480],
+  U: [440, 1020, 2240],
 };
 
 // Consonants: dur (s), voicing amplitude, formant locus, nasal damping, noise.
@@ -29,6 +31,15 @@ const C = {
   k: { dur: 0.1, amp: 0, stop: { closure: 0.04, burst: 0.018, asp: 0.042, hp: 0 }, f: [400, 1800, 2400] },
   f: { dur: 0.11, amp: 0, fric: 0.32, f: [400, 1300, 2400] },
   dh: { dur: 0.065, amp: 0.38, fric: 0.12, f: [360, 1450, 2500] },
+  // Extra sounds for the anomia trainer's sung words.
+  p: { dur: 0.09, amp: 0, stop: { closure: 0.045, burst: 0.01, asp: 0.04, hp: 0, amp: 0.4 }, f: [400, 1000, 2300] },
+  b: { dur: 0.07, amp: 0, stop: { closure: 0.05, burst: 0.008, asp: 0, hp: 0, amp: 0.25, bar: 0.14 }, f: [300, 900, 2200] },
+  d: { dur: 0.07, amp: 0, stop: { closure: 0.045, burst: 0.01, asp: 0, hp: 1, amp: 0.32, bar: 0.14 }, f: [350, 1700, 2600] },
+  g: { dur: 0.075, amp: 0, stop: { closure: 0.045, burst: 0.014, asp: 0, hp: 0, amp: 0.4, bar: 0.14 }, f: [350, 1900, 2400] },
+  s: { dur: 0.12, amp: 0, fric: 0.5, f: [400, 1700, 2600] },
+  z: { dur: 0.09, amp: 0.35, fric: 0.3, f: [300, 1600, 2600] },
+  h: { dur: 0.07, amp: 0, asp: 0.3, f: [600, 1300, 2500] },
+  r: { dur: 0.09, amp: 0.6, f: [420, 1250, 1650] }, // low F3 is the mark of English /r/
 };
 
 /** MIT phrases from the poster's “I want water” example, with natural stress. */
@@ -118,7 +129,11 @@ export function singPhrase(ctx, out, phrase, o) {
   const syl = phrase.syl;
   const N = syl.length;
   const onsets = syl.map((_, i) => t0 + i * sylDur);
-  const onDur = syl.map((s) => (s.on ? C[s.on].dur : 0.03));
+  const onsOf = (s) => (s.on ? [].concat(s.on) : []); // a single onset or a cluster like ['g', 'l']
+  const onDur = syl.map((s) => {
+    const o = onsOf(s);
+    return o.length ? o.reduce((a, c) => a + C[c].dur, 0) : 0.03;
+  });
   const codaDurs = syl.map((s) => (s.coda || []).map((c) => C[c].dur));
   const starts = onsets.map((t, i) => t - onDur[i]);
   const ends = onsets.map((t, i) => (i < N - 1 ? starts[i + 1] : t + sylDur * 0.92));
@@ -201,7 +216,8 @@ export function singPhrase(ctx, out, phrase, o) {
 
   const p0 = pitchOf(0);
   const P = new Track(src.frequency, p0, tStart);
-  const firstF = syl[0].on ? C[syl[0].on].f : V[syl[0].v[0]];
+  const on0 = onsOf(syl[0]);
+  const firstF = on0.length ? C[on0[0]].f : V[syl[0].v[0]];
   const F = [0, 1, 2].map((k) => new Track(bands[k].f.frequency, fq(firstF[k] * scale), tStart));
   const Q = [0, 1, 2].map((k) => new Track(bands[k].f.Q, (firstF[k] * scale) / BW[k], tStart));
   const G = [0, 1, 2, 3].map((k) => new Track(bands[k].g.gain, BG[k], tStart));
@@ -236,11 +252,11 @@ export function singPhrase(ctx, out, phrase, o) {
     if (c.stop) {
       const s = c.stop;
       A.hold(t);
-      A.to(t + 0.012, 0); // closure
+      A.to(t + 0.012, s.bar || 0); // closure (a faint voice bar for b, d, g)
       const tb = t + s.closure;
       const burst = s.hp ? HS : KB;
       burst.hold(tb);
-      burst.to(tb + 0.002, 0.55);
+      burst.to(tb + 0.002, s.amp ?? 0.55);
       burst.to(tb + s.burst, 0.05);
       burst.to(tb + s.burst + 0.01, 0);
       if (s.asp) {
@@ -255,6 +271,13 @@ export function singPhrase(ctx, out, phrase, o) {
       HS.to(t + 0.03, c.fric);
       HS.hold(t + c.dur - 0.025);
       HS.to(t + c.dur, 0);
+    } else if (c.asp) {
+      A.hold(t);
+      A.to(t + 0.02, 0);
+      ASP.hold(t);
+      ASP.to(t + 0.03, c.asp);
+      ASP.hold(t + c.dur - 0.02);
+      ASP.to(t + c.dur, 0.015);
     } else {
       A.hold(t);
       A.to(t + 0.03, c.amp);
@@ -275,8 +298,14 @@ export function singPhrase(ctx, out, phrase, o) {
     P.hold(Math.max(tS, tOn - glide));
     P.to(tOn + 0.02, f0);
 
-    if (s.on) consonant(s.on, tS, f0);
-    else {
+    const ons = onsOf(s);
+    if (ons.length) {
+      let tc = tS;
+      ons.forEach((c) => {
+        consonant(c, tc, f0);
+        tc += C[c].dur;
+      });
+    } else {
       A.hold(tS);
       A.to(tS + 0.03, 0.85);
     }
@@ -284,7 +313,7 @@ export function singPhrase(ctx, out, phrase, o) {
     // Vowel(s)
     const vEnd = ends[i] - codaDurs[i].reduce((a, b) => a + b, 0);
     const vf = vowelF(s.v[0], f0);
-    setFormants(tOn - 0.01, vf, s.on ? 0.06 : 0.03);
+    setFormants(tOn - 0.01, vf, ons.length ? 0.06 : 0.03);
     setNasal(tOn - 0.01, 1, 0.04);
     A.hold(tOn - 0.01);
     A.to(tOn + 0.05, 1);

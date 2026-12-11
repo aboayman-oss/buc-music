@@ -658,7 +658,7 @@
 
           <div class="sound-tip reveal" data-sound-tip>
             <span class="sound-tip__icon" aria-hidden="true"><svg class="ico"><use href="#i-headphones"/></svg></span>
-            <p data-sound-tip-text><strong>Sound on.</strong> Audio starts only when you press play or tap a pad. Headphones recommended, as in the case’s evening listening session.</p>
+            <p data-sound-tip-text><strong>Sound on.</strong> Audio starts only when you press play, tap a pad or ask for a sung cue. Headphones recommended, as in the case’s evening listening session.</p>
           </div>
 
           <!-- ===== Demo A · PML ===== -->
@@ -876,15 +876,214 @@
             </div>
           </article>
 
-          <div class="lab-next">
-            <h3 class="subhead">Cognitive exercises <span>Arriving in the next build</span></h3>
-            <ul class="lab-index">
-              <li id="lab-memory" class="lab-card reveal" style="--i:0"><span class="lab-card__k">Game</span><strong>Memory card match</strong><span class="soon">In the next build</span></li>
-              <li id="lab-orbit" class="lab-card reveal" style="--i:1"><span class="lab-card__k">Game</span><strong>Orbiting spheres tracker</strong><span class="soon">In the next build</span></li>
-              <li id="lab-anomia" class="lab-card reveal" style="--i:2"><span class="lab-card__k">Case exercise</span><strong>Anomia word-finding &amp; cue trainer</strong><span class="soon">In the next build</span></li>
-              <li id="lab-sundowning" class="lab-card reveal" style="--i:3"><span class="lab-card__k">Case exercise</span><strong>Sundowning timing simulator</strong><span class="soon">In the next build</span></li>
-            </ul>
-          </div>
+          <!-- ===== Cognitive & case exercises ===== -->
+          <header class="games-head reveal">
+            <h3 class="subhead">Cognitive exercises <span>Built around the 68M case</span></h3>
+            <p class="games-head__lede">Two games for memory and attention, then two exercises drawn from the case: anomia and evening sundowning.</p>
+          </header>
+
+          <!-- ===== Game 1 · Memory card match ===== -->
+          <article class="demo demo--game" id="lab-memory" data-memory aria-labelledby="mm-title">
+            <header class="demo__head reveal">
+              <p class="demo__k"><span class="demo__badge demo__badge--game">1</span> Game <span class="demo__k-full">Memory recall</span></p>
+              <h3 class="demo__title" id="mm-title">Memory card match</h3>
+              <p class="demo__lede">Turn over two cards at a time to find the pairs: familiar musical and everyday objects, each with its name.</p>
+            </header>
+            <div class="demo__body game reveal">
+              <div class="game-bar">
+                <div class="seg seg--two seg--compact" role="tablist" aria-label="Game mode" data-seg="mm-mode">
+                  <button class="seg__opt" role="tab" aria-selected="true" data-value="gentle" type="button"><span class="seg__stack">Gentle clinical<small>8 cards · preview · hints</small></span></button>
+                  <button class="seg__opt" role="tab" aria-selected="false" data-value="standard" type="button"><span class="seg__stack">Standard<small>12 cards · no preview</small></span></button>
+                  <span class="seg__thumb" aria-hidden="true"></span>
+                </div>
+                <dl class="game-stats">
+                  <div><dt>Pairs</dt><dd class="num" data-mm-pairs>0/4</dd></div>
+                  <div><dt>Turns</dt><dd class="num" data-mm-turns>0</dd></div>
+                </dl>
+              </div>
+              <div class="mm__stage">
+                <div class="mm__grid" data-mm-grid></div>
+                <button class="btn btn--primary mm__start" type="button" data-mm-start>
+                  <svg class="ico ico--fill" aria-hidden="true"><use href="#i-play"/></svg>
+                  <span data-mm-start-label>Deal the cards</span>
+                </button>
+                <div class="mm__preview" data-mm-preview hidden><span></span></div>
+              </div>
+              <p class="game-status" data-mm-status></p>
+              <p class="sr-only" data-mm-live aria-live="polite"></p>
+              <div class="result" data-mm-result aria-live="polite" hidden></div>
+
+              <aside class="rationale rationale--wide" aria-label="Why this exercise">
+                <p class="rationale__k"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg> Why this exercise</p>
+                <p class="rationale__lead">Cognitive engagement: stimulate memory recall and attention.</p>
+                <dl class="rationale__list">
+                  <div><dt>Symptom</dt><dd>Memory loss: difficulty recalling recent events or information</dd></div>
+                  <div><dt>In the case</dt><dd>Impaired short-term memory</dd></div>
+                  <div><dt>Gentle mode</dt><dd>Errorless-learning ideas: a preview, fewer cards, no “wrong” signals and hints before mistakes build up<a class="cite" href="#ref-dewerd">[11]</a></dd></div>
+                </dl>
+              </aside>
+            </div>
+          </article>
+
+          <!-- ===== Game 2 · Orbiting spheres ===== -->
+          <article class="demo demo--game" id="lab-orbit" data-orbit aria-labelledby="orbit-title">
+            <header class="demo__head reveal">
+              <p class="demo__k"><span class="demo__badge demo__badge--game">2</span> Game <span class="demo__k-full">Attention &amp; working memory</span></p>
+              <h3 class="demo__title" id="orbit-title">Orbiting spheres tracker</h3>
+              <p class="demo__lede">A few spheres glow gold. Keep track of them while every sphere orbits and weaves around the others, then tap the ones you followed.</p>
+            </header>
+            <div class="demo__body game reveal">
+              <div class="game-bar">
+                <div class="seg seg--two seg--compact" role="tablist" aria-label="Difficulty" data-seg="orbit-level">
+                  <button class="seg__opt" role="tab" aria-selected="true" data-value="gentle" type="button"><span class="seg__stack">Gentle<small>6 spheres · track 2 · slower</small></span></button>
+                  <button class="seg__opt" role="tab" aria-selected="false" data-value="standard" type="button"><span class="seg__stack">Standard<small>8 spheres · track 3</small></span></button>
+                  <span class="seg__thumb" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="orbit__stage">
+                <div class="orbit__arena" data-orbit-arena>
+                  <svg class="orbit__rings" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="22"/><circle class="orbit__core" cx="50" cy="50" r="2.2"/></svg>
+                  <svg class="orbit__timer" viewBox="0 0 100 100" aria-hidden="true" data-orbit-timer><circle cx="50" cy="50" r="49" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+                  <div class="orbit__field" data-orbit-field></div>
+                  <button class="btn btn--primary orbit__start" type="button" data-orbit-start>
+                    <svg class="ico ico--fill" aria-hidden="true"><use href="#i-play"/></svg>
+                    <span data-orbit-start-label>Start</span>
+                  </button>
+                </div>
+              </div>
+              <p class="game-status" data-orbit-status aria-live="polite"></p>
+              <div class="result" data-orbit-result aria-live="polite" hidden></div>
+
+              <aside class="rationale rationale--wide" aria-label="Why this exercise">
+                <p class="rationale__k"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg> Why this exercise</p>
+                <p class="rationale__lead">Holding several moving targets in mind at once uses sustained attention and working memory, the skills behind the case’s poor attention &amp; executive dysfunction.</p>
+                <dl class="rationale__list">
+                  <div><dt>In the case</dt><dd>Poor attention / executive dysfunction, addressed by morning Active MST (frontoparietal attention networks)</dd></div>
+                  <div><dt>The task</dt><dd>Multiple-object tracking, a research paradigm<a class="cite" href="#ref-pylyshyn">[12]</a> shown here as a demonstration, not a treatment</dd></div>
+                  <div><dt>Gentle mode</dt><dd>Older adults track fewer objects, especially when they move faster or for longer,<a class="cite" href="#ref-sekuler">[15]</a> so it is slower and shorter</dd></div>
+                </dl>
+              </aside>
+            </div>
+          </article>
+
+          <!-- ===== Case exercise 1 · Anomia cue trainer ===== -->
+          <article class="demo demo--game" id="lab-anomia" data-anomia data-audio-demo aria-labelledby="an-title">
+            <header class="demo__head reveal">
+              <p class="demo__k"><span class="demo__badge demo__badge--case">3</span> Case exercise <span class="demo__k-full">68M · Anomia</span></p>
+              <h3 class="demo__title" id="an-title">Word-finding cue trainer</h3>
+              <p class="demo__lede">The case presents with anomia (word-finding difficulty). Name each picture. If the word won’t come, ask for a cue: each one gives a little more help.</p>
+            </header>
+            <div class="demo__body game reveal">
+              <div class="game-bar">
+                <div class="seg seg--two seg--compact" role="tablist" aria-label="Word set" data-seg="an-set">
+                  <button class="seg__opt" role="tab" aria-selected="true" data-value="everyday" type="button"><span class="seg__stack">Everyday words<small>The patient’s daily life</small></span></button>
+                  <button class="seg__opt" role="tab" aria-selected="false" data-value="music" type="button"><span class="seg__stack">Music words<small>Harder: tip of the tongue</small></span></button>
+                  <span class="seg__thumb" aria-hidden="true"></span>
+                </div>
+                <ol class="an-progress" data-an-progress aria-label="Progress"></ol>
+              </div>
+              <div class="an">
+                <figure class="an-pic" data-an-pic role="img"></figure>
+                <div class="an__side">
+                  <p class="an-prompt" data-an-prompt aria-live="polite"></p>
+                  <div class="an-cues" data-an-cues>
+                    <div class="cue" data-cue="semantic" hidden>
+                      <p class="cue__k"><span class="cue__n">1</span> Meaning cue <small>semantic</small></p>
+                      <p class="cue__text" data-an-sem></p>
+                    </div>
+                    <div class="cue" data-cue="phonemic" hidden>
+                      <p class="cue__k"><span class="cue__n">2</span> First-sound cue <small>phonemic</small></p>
+                      <p class="cue__text" data-an-pho-text></p>
+                      <div class="syls" data-an-pho aria-hidden="true"></div>
+                    </div>
+                    <div class="cue" data-cue="melodic" hidden>
+                      <p class="cue__k"><span class="cue__n">3</span> Melodic cue <small>sung, MIT-style</small></p>
+                      <p class="cue__text">The word sung on two pitches, stressed syllable high, with a tap on each syllable.</p>
+                      <div class="syls syls--mel" data-an-mel aria-hidden="true"></div>
+                      <button class="btn btn--ghost btn--sm" type="button" data-an-sing><svg class="ico ico--fill" aria-hidden="true"><use href="#i-play"/></svg> <span>Sing it again</span></button>
+                    </div>
+                  </div>
+                  <div class="an-answer" data-an-answer aria-live="polite" hidden></div>
+                  <div class="an-actions" data-an-actions>
+                    <button class="btn btn--primary" type="button" data-an-got><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> I’ve got it</button>
+                    <button class="btn btn--ghost" type="button" data-an-cue><span data-an-cue-label>Give me a cue</span></button>
+                  </div>
+                  <button class="btn btn--primary" type="button" data-an-next hidden><span data-an-next-label>Next picture</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+              <div class="result" data-an-result aria-live="polite" hidden></div>
+
+              <aside class="rationale rationale--wide" aria-label="Why this exercise">
+                <p class="rationale__k"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg> Why this exercise</p>
+                <p class="rationale__lead">In anomia the word is known, but retrieving it fails. Cues give the least help first and add support until the word comes.</p>
+                <dl class="rationale__list">
+                  <div><dt>In the case</dt><dd>Morning MIT, singing functional phrases like “I want water” to engage speech retrieval</dd></div>
+                  <div><dt>Cue order</dt><dd>Meaning → first sound → melody. Which cue helps differs from person to person<a class="cite" href="#ref-meteyard">[13]</a></dd></div>
+                </dl>
+                <a class="link-cta" href="#lab-mit">Try the full MIT trainer <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </aside>
+            </div>
+          </article>
+
+          <!-- ===== Case exercise 2 · Sundowning timing simulator ===== -->
+          <article class="demo demo--game" id="lab-sundowning" data-sundown aria-labelledby="sd-title">
+            <header class="demo__head reveal">
+              <p class="demo__k"><span class="demo__badge demo__badge--case">4</span> Case exercise <span class="demo__k-full">68M · Sundowning</span></p>
+              <h3 class="demo__title" id="sd-title">Sundowning timing simulator</h3>
+              <p class="demo__lede">This plan starts badly timed and too loud. Drag the sessions around the 24-hour dial and tune the evening music until the evening agitation curve settles.</p>
+            </header>
+            <div class="demo__body game sd reveal">
+              <div class="sd__dial">
+                <svg class="sd-dial" data-sd-dial aria-label="24-hour dial with draggable session handles"></svg>
+                <p class="sd__sun" data-sd-sun></p>
+                <ul class="sd-legend" aria-hidden="true">
+                  <li><i class="lg lg--am"></i>Morning: Active MST + MIT, 30 min</li>
+                  <li><i class="lg lg--pm"></i>Evening: Receptive PML, 60 min</li>
+                  <li><i class="lg lg--sun"></i>Sunset today</li>
+                  <li><i class="lg lg--ideal"></i>About 1 hr before sunset</li>
+                  <li><i class="lg lg--peak"></i>Early-evening BPSD peak</li>
+                </ul>
+              </div>
+              <div class="sd__panel">
+                <div class="sd-chart-wrap">
+                  <p class="sd-k">Agitation through the day <span>conceptual model</span></p>
+                  <svg class="sd-chart" data-sd-chart role="img" aria-label="Agitation curve from 06:00 to 24:00, without music and with your plan"></svg>
+                  <ul class="sd-legend sd-legend--row" aria-hidden="true">
+                    <li><i class="lg lg--base"></i>Without music</li>
+                    <li><i class="lg lg--plan"></i>Your plan</li>
+                  </ul>
+                </div>
+                <dl class="sd-peaks">
+                  <div><dt>Evening peak, without music</dt><dd><span class="sd-bar sd-bar--base" data-sd-base-bar></span><span class="num" data-sd-base>0</span></dd></div>
+                  <div><dt>Evening peak, your plan</dt><dd><span class="sd-bar sd-bar--plan" data-sd-plan-bar></span><span class="num" data-sd-plan>0</span></dd></div>
+                </dl>
+                <div class="sliders">
+                  <label class="slider">
+                    <span class="slider__k">Evening volume <output data-sd-vol-out>76%</output></span>
+                    <input class="slider__input" type="range" min="0" max="100" step="1" value="76" data-sd-vol />
+                  </label>
+                  <label class="slider">
+                    <span class="slider__k">Evening tempo <output data-sd-tempo-out>118 BPM</output></span>
+                    <input class="slider__input" type="range" min="56" max="140" step="1" value="118" data-sd-tempo />
+                  </label>
+                </div>
+                <p class="sd-status" data-sd-status aria-live="polite"></p>
+                <button class="btn btn--ghost btn--sm" type="button" data-sd-protocol><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Show the protocol</button>
+              </div>
+              <div class="result sd__result" data-sd-result aria-live="polite" hidden></div>
+              <p class="sd__fine">A teaching model built from the poster’s timing, volume &amp; tempo advice. The curve is illustrative, not patient data or a validated scale.</p>
+
+              <aside class="rationale rationale--wide sd__why" aria-label="Clinical pharmacist role">
+                <p class="rationale__k"><svg class="ico" aria-hidden="true"><use href="#i-pill"/></svg> Clinical pharmacist role</p>
+                <p class="rationale__lead"><strong>Personalization:</strong> Optimizing timing (1 hr pre-sundowning), volume &amp; tempo to prevent sensory overstimulation.</p>
+                <dl class="rationale__list">
+                  <div><dt>Symptom</dt><dd>Sundowning: increased confusion, agitation &amp; restlessness in the evening</dd></div>
+                  <div><dt>In the case</dt><dd>BPSD peaking in early evening. Evening · 45–60 min daily (1 hr pre-sunset): Receptive PML via headphones. Morning · 30 min, 3×/wk: Active MST + MIT</dd></div>
+                </dl>
+                <a class="link-cta" href="#lab-pml">Hear the evening listening station <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </aside>
+            </div>
+          </article>
         </div>
       </section>
     </div>
@@ -915,6 +1114,11 @@
           <li id="ref-moca">Nasreddine ZS et al. The Montreal Cognitive Assessment, MoCA: a brief screening tool for mild cognitive impairment. <em>J Am Geriatr Soc</em>, 2005. <a href="https://pubmed.ncbi.nlm.nih.gov/15817019/" target="_blank" rel="noopener">PubMed 15817019</a></li>
           <li id="ref-npi">Cummings JL. The Neuropsychiatric Inventory: assessing psychopathology in dementia patients. <em>Neurology</em>, 1997. <a href="https://pubmed.ncbi.nlm.nih.gov/9153155/" target="_blank" rel="noopener">PubMed 9153155</a></li>
           <li id="ref-repp">Repp BH, Su YH. Sensorimotor synchronization: a review of recent research (2006–2012). <em>Psychon Bull Rev</em>, 2013. <a href="https://pubmed.ncbi.nlm.nih.gov/23397235/" target="_blank" rel="noopener">PubMed 23397235</a></li>
+          <li id="ref-dewerd">de Werd MM, Boelen D, Olde Rikkert MG, Kessels RP. Errorless learning of everyday tasks in people with dementia. <em>Clin Interv Aging</em>, 2013. <a href="https://pubmed.ncbi.nlm.nih.gov/24049443/" target="_blank" rel="noopener">PubMed 24049443</a></li>
+          <li id="ref-pylyshyn">Pylyshyn ZW, Storm RW. Tracking multiple independent targets: evidence for a parallel tracking mechanism. <em>Spat Vis</em>, 1988. <a href="https://pubmed.ncbi.nlm.nih.gov/3153671/" target="_blank" rel="noopener">PubMed 3153671</a></li>
+          <li id="ref-meteyard">Meteyard L, Bose A. What does a cue do? Comparing phonological and semantic cues for picture naming in aphasia. <em>J Speech Lang Hear Res</em>, 2018. <a href="https://pubmed.ncbi.nlm.nih.gov/29486495/" target="_blank" rel="noopener">PubMed 29486495</a></li>
+          <li id="ref-sundown">Khachiyants N, Trinkle D, Son SJ, Kim KY. Sundown syndrome in persons with dementia: an update. <em>Psychiatry Investig</em>, 2011. <a href="https://pubmed.ncbi.nlm.nih.gov/22216036/" target="_blank" rel="noopener">PubMed 22216036</a></li>
+          <li id="ref-sekuler">Sekuler R, McLaughlin C, Yotsumoto Y. Age-related changes in attentional tracking of multiple moving objects. <em>Perception</em>, 2008. <a href="https://pubmed.ncbi.nlm.nih.gov/18686706/" target="_blank" rel="noopener">PubMed 18686706</a></li>
         </ol>
       </details>
 

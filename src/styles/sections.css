@@ -633,23 +633,6 @@
 .scale__dir .cite { white-space: nowrap; }
 .scale--npi .scale__dir .ico { transform: scaleX(-1); }
 
-/* ==========================================================
-   Lab index (placeholder until Phase 3–4)
-   ========================================================== */
-.lab-index { list-style: none; display: grid; gap: 10px; }
-@media (min-width: 720px) { .lab-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.lab-card {
-  display: grid;
-  gap: 4px;
-  padding: 18px 20px;
-  border-radius: var(--radius-m);
-  background: var(--surface-1);
-  border: 1px dashed var(--line-strong);
-}
-.lab-card:target { border-color: var(--glow); border-style: solid; }
-.lab-card__k { font-size: var(--step--2); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--glow); }
-.lab-card strong { font-family: var(--font-display); font-weight: 450; font-size: var(--step-1); }
-.soon { font-size: var(--step--1); color: var(--ink-4); }
 .legend-hatch {
   display: inline-block;
   width: 18px; height: 10px;

@@ -9,6 +9,7 @@ import './styles/components.css';
 import './styles/brain.css';
 import './styles/sections.css';
 import './styles/lab.css';
+import './styles/games.css';
 
 import { initNav } from './core/nav.js';
 import { initReveal, onceVisible } from './core/observe.js';

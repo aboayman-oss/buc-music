@@ -8,10 +8,14 @@ Live at **https://buc-music.vercel.app**. This URL is printed as a QR code on th
 ## Structure
 
 - **Part 1: Explore the Science.** Interactive brain map (stroke deficit, PML, MIT, Active MST), the clinical challenge, the three modalities, the benefits, the 68M case protocol and the clinical pharmacist role.
-- **Part 2: Interactive Therapy Lab.** Live Web Audio demos and cognitive exercises (games in progress):
+- **Part 2: Interactive Therapy Lab.** Live Web Audio demos and cognitive exercises:
   - **Demo A: PML listening station.** Two short original pieces (1970s–80s soft soul vs contemporary chill-pop), a live oscilloscope, volume and tempo controls, and a comfort guide.
   - **Demo B: MIT trainer.** A formant singing voice intones three functional phrases on two pitches a minor third apart, with synced syllable highlighting and a scored left-hand tap pad.
   - **Demo C: Active MST pads.** Hand drum (centre/edge), maracas and clap pads, plus a 12-beat "Follow the beat" timing exercise.
+  - **Game 1: Memory card match.** Gentle clinical mode (8 cards, a preview, hints, no "wrong" signals, after errorless-learning ideas) and Standard mode (12 cards).
+  - **Game 2: Orbiting spheres tracker.** A multiple-object-tracking task: targets glow, every sphere orbits and weaves on curved paths, then the player taps the targets.
+  - **Case exercise 1: Anomia cue trainer.** Pictures named with a least-to-most cue hierarchy (meaning → first sound → the word sung MIT-style), summarized as a cue profile.
+  - **Case exercise 2: Sundowning timing simulator.** A 24-hour dial with today's Cairo sunset, draggable morning and evening sessions, evening volume and tempo, and a conceptual agitation curve. It is a teaching model, not patient data.
 
 ## Audio architecture (`src/audio/`)
 
