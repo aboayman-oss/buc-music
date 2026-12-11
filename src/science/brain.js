@@ -1,7 +1,8 @@
 // Interactive brain map: Stroke deficit · PML · MIT · Active MST.
 // Built on real anatomical line art (credits in brain-art.js and brain-art-medial.js):
-// a side view of the left hemisphere, flipped like a coin to show the right one for MIT,
-// and a midline view for PML's deep structures, loaded on demand.
+// a side view of the left hemisphere; for MIT it shrinks into the left half and a mirrored
+// right hemisphere joins it, back to back, so both sides are seen at once; and a midline
+// view for PML's deep structures, loaded on demand.
 // States are pure CSS classes on the <svg>, so every transition is interruptible.
 import { motion } from '../core/motion.js';
 import { initSeg, swapPanels } from '../core/seg.js';
@@ -25,7 +26,7 @@ const MODES = {
   },
   mit: {
     view: 'lat',
-    label: 'Side views: the damaged left Broca’s area is bypassed; the view turns to the right hemisphere, where left-hand tapping drives the right motor cortex, the melody travels the right arcuate pathway and the right Broca’s area is recruited.',
+    label: 'Both hemispheres side by side: the damaged left Broca’s area blocks the usual speech route, so the intact right hemisphere takes over. Left-hand tapping drives the right motor cortex, the right auditory cortex hears the melody, the sung phrase travels the right arcuate pathway and the right Broca’s area is recruited for speech.',
     steps: [
       'The stroke has damaged left-hemisphere speech centers',
       'Phrases are sung on high/low pitches while the left hand taps each syllable',
@@ -53,8 +54,22 @@ const H = 950;
 const LAT_X = 10;
 const LAT_Y = 120;
 const lat = (x, y) => [LAT_X + x, LAT_Y + y];
-// The flip mirrors the hemisphere about x = 522; this is where a point lands on screen.
-const latR = (x, y) => [LAT_X + 1024 - x, LAT_Y + y];
+
+// ---- MIT pair: both hemispheres side by side, back to back ---------------------------
+// The art spans x 36-980 and y 47-712. The left side view shrinks into the left half
+// (front at x = 10) and a mirrored right hemisphere sits beside it (front at x = 1030),
+// their backs meeting at the midline, so the two Broca's areas mirror each other.
+const PAIR_S = 0.527;
+const PAIR_Y = 330;
+const PAIR_LX = -9;
+const PAIR_RX = 1049;
+const MID = 520;
+const pl = (x, y) => [+(PAIR_LX + x * PAIR_S).toFixed(1), +(PAIR_Y + y * PAIR_S).toFixed(1)];
+const pr = (x, y) => [+(PAIR_RX - x * PAIR_S).toFixed(1), +(PAIR_Y + y * PAIR_S).toFixed(1)];
+// One transform (origin 0 0) carries the full-size side view to its place in the pair.
+const PAIR_T = `translate(${(PAIR_LX - LAT_X * PAIR_S).toFixed(2)}px, ${(PAIR_Y - LAT_Y * PAIR_S).toFixed(2)}px) scale(${PAIR_S})`;
+/** Map every absolute "x,y" pair of a path into screen space. */
+const mapPath = (d, f) => d.replace(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g, (_, x, y) => f(+x, +y).join(','));
 
 /** Smooth path through points (Catmull–Rom → cubic Bézier). */
 function smooth(pts) {
@@ -133,6 +148,10 @@ function glowNode(cls, [x, y], r, grad = 'bGlow') {
 function buildSVG() {
   const R = L.regions;
   const [brx, bry] = BROCA_C;
+  const hand = pr(...HAND);
+  const ARC_AT = pr(599, 305); // a point on the right arcuate, near its back end
+  const STEM = `<g class="art-stem">${L.stem.map((d, i) => `<path d="${d}"${i === 2 ? ' class="fill-only"' : ''}/>`).join('')}</g>`;
+  const LINES = `<g class="art-lines"><path class="art-gyri" d="${L.gyri}"/><path class="art-sulci" d="${L.sulci}"/><path class="art-outline" d="${L.outline}"/></g>`;
   const sma = m(...SMA_C);
   const vta = m(...VTA_C);
   const nacc = m(...NACC_C);
@@ -160,27 +179,22 @@ function buildSVG() {
 
   <!-- ===================== LATERAL VIEW ===================== -->
   <g class="view view--lat">
-    <g class="flip">
+    <!-- The left hemisphere: full size, or the left half of the MIT pair -->
+    <g class="lat-main" style="--pair: ${PAIR_T}">
       <g transform="translate(${LAT_X} ${LAT_Y})">
-        <g class="art-stem">${L.stem.map((d, i) => `<path d="${d}"${i === 2 ? ' class="fill-only"' : ''}/>`).join('')}</g>
+        ${STEM}
         <path class="art-cortex" d="${L.outline}"/>
 
         <!-- Under the line art: territory, core, regions -->
         <g clip-path="url(#bClipCortex)">
           <ellipse class="x x-territory breathe" cx="430" cy="330" rx="440" ry="290" fill="url(#bTerr)"/>
-          <path class="x x-aud" d="${R.auditory}"/>
           <path class="x x-broca-hurt" d="${R.broca}"/>
-          <path class="x x-broca-new" d="${R.broca}"/>
           <path class="x x-strip strip b-beat" d="${PRE}"/>
           <path class="x x-strip strip strip--post b-beat" d="${POST}"/>
           <ellipse class="x x-core breathe" cx="${CORE_C[0]}" cy="${CORE_C[1]}" rx="128" ry="100" fill="url(#bCore)"/>
         </g>
 
-        <g class="art-lines">
-          <path class="art-gyri" d="${L.gyri}"/>
-          <path class="art-sulci" d="${L.sulci}"/>
-          <path class="art-outline" d="${L.outline}"/>
-        </g>
+        ${LINES}
 
         <!-- Left MCA: blood stops at the clot; the branches beyond it carry nothing -->
         <g class="x x-mca">
@@ -191,19 +205,9 @@ function buildSVG() {
           <circle class="clot" cx="${CLOT[0]}" cy="${CLOT[1]}" r="12"/>
         </g>
 
-        <!-- MIT -->
-        <path class="x x-mark xmark" d="M${brx - 24},${bry - 24} l48,48 m0,-48 l-48,48"/>
-        <g class="x x-aud-glow">${glowNode('', AUD_C, 70)}</g>
-        <g class="x x-arc">
-          <path class="link" pathLength="100" d="${ARCUATE}"/>
-          <path class="flow" pathLength="100" d="${ARCUATE}"/>
-        </g>
-        <g class="x x-hand">
-          <circle class="halo pulse" cx="${HAND[0]}" cy="${HAND[1]}" r="62" fill="url(#bGlow)"/>
-          <circle class="tap-ring" cx="${HAND[0]}" cy="${HAND[1]}" r="22"/>
-          <circle class="core" cx="${HAND[0]}" cy="${HAND[1]}" r="11"/>
-        </g>
-        <g class="x x-broca-glow">${glowNode('', BROCA_C, 100)}</g>
+        <!-- MIT, left side: the usual speech route ends at the damaged Broca's area -->
+        <path class="x x-arcL" pathLength="100" d="${ARCUATE}"/>
+        <path class="x x-mark xmark" d="M${brx - 34},${bry - 34} l68,68 m0,-68 l-68,68"/>
 
         <!-- MST: frontoparietal attention network -->
         <g class="x x-fp">
@@ -222,18 +226,45 @@ function buildSVG() {
       </g>
     </g>
 
-    <!-- Labels sit outside the flip, so text is never mirrored -->
+    <!-- MIT: the intact right hemisphere, mirrored, beside the left one -->
+    <path class="x x-midline" d="M${MID},${PAIR_Y + 40}V${PAIR_Y + 330}"/>
+    <g class="hemi-r">
+      <g transform="translate(${PAIR_RX} ${PAIR_Y}) scale(${-PAIR_S} ${PAIR_S})">
+        ${STEM}
+        <path class="art-cortex" d="${L.outline}"/>
+        <g clip-path="url(#bClipCortex)">
+          <path class="x x-aud" d="${R.auditory}"/>
+          <path class="x x-broca-new" d="${R.broca}"/>
+        </g>
+        ${LINES}
+      </g>
+      <!-- Activity is drawn at screen scale, so glows and lines keep their weight -->
+      <g class="x x-aud-glow">${glowNode('', pr(...AUD_C), 64)}</g>
+      <g class="x x-arc">
+        <path class="link" pathLength="100" d="${mapPath(ARCUATE, pr)}"/>
+        <path class="flow" pathLength="100" d="${mapPath(ARCUATE, pr)}"/>
+      </g>
+      <g class="x x-hand">
+        <circle class="halo pulse" cx="${hand[0]}" cy="${hand[1]}" r="54" fill="url(#bGlow)"/>
+        <circle class="tap-ring" cx="${hand[0]}" cy="${hand[1]}" r="18"/>
+        <circle class="core" cx="${hand[0]}" cy="${hand[1]}" r="11"/>
+      </g>
+      <g class="x x-broca-glow">${glowNode('', pr(...BROCA_C), 92)}</g>
+    </g>
+
+    <!-- Labels sit outside the art, so text is never mirrored or scaled -->
     ${label('x-side-l', L_X, 34, ['← FRONT · LEFT HEMISPHERE, SIDE VIEW'], { tone: 't-muted' })}
-    ${label('x-side-r', R_X, 34, ['RIGHT HEMISPHERE, SIDE VIEW · FRONT →'], { anchor: 'end', tone: 't-muted' })}
+    ${label('x-pair', L_X, 34, ['← LEFT HEMISPHERE'], { tone: 't-muted' })}
+    ${label('x-pair', R_X, 34, ['RIGHT HEMISPHERE →'], { anchor: 'end', tone: 't-muted' })}
 
     ${tl('x-core-label', ['Ischemic stroke core', 'speech &amp; motor areas'], 't-lesion', lat(CORE_C[0] - 20, CORE_C[1] - 30))}
     ${bl('x-clot-label', ['Left MCA occlusion', 'a clot blocks the artery'], 't-lesion', lat(CLOT[0] - 6, CLOT[1] + 14))}
 
-    ${bl('x-brocaL-label', ['Left Broca’s area', 'damaged speech centre'], 't-lesion', lat(brx, bry + 26))}
-    ${tr('x-hand-label', ['Right motor cortex', 'moves the tapping left hand'], 't-glow', latR(HAND[0], HAND[1] + 12))}
-    ${bl('x-aud-label', ['Right auditory cortex', 'hears the melody'], 't-glow', latR(AUD_C[0], AUD_C[1] + 14))}
-    ${tl('x-arc-label', ['Right arcuate pathway', 'carries the sung phrase'], 't-glow', latR(482, 254))}
-    ${br('x-brocaR-label', ['Right Broca’s area', 'recruited for speech'], 't-glow', latR(brx, bry + 26))}
+    ${tl('x-brocaL-label', ['Left Broca’s area', 'damaged speech centre'], 't-lesion', pl(brx + 10, bry - 62))}
+    ${tr('x-brocaR-label', ['Right Broca’s area', 'recruited for speech'], 't-glow', pr(brx + 10, bry - 62))}
+    ${label('x-hand-label', MID, 212, ['Right motor cortex', 'moves the tapping left hand'], { anchor: 'middle', tone: 't-glow', to: [716, 270, hand[0], hand[1] - 4] })}
+    ${label('x-arc-label', L_X, BOT, ['Right arcuate pathway', 'carries the sung phrase'], { tone: 't-glow', to: [420, BOT_LEAD, ...ARC_AT] })}
+    ${br('x-aud-label', ['Right auditory cortex', 'hears the melody'], 't-glow', pr(AUD_C[0], AUD_C[1] + 16))}
 
     ${tr('x-strip-label', ['Sensorimotor strip', 'pulses with the beat'], 't-glow', lat(519, 86))}
     ${tl('x-hubF-label', ['Frontal hub'], 't-glow', lat(HUB_F[0] - 24, HUB_F[1] - 30))}
@@ -336,8 +367,6 @@ export function initBrain(root) {
 
   const setStep = (n) => {
     for (let i = 1; i <= 4; i++) svg.classList.toggle(`s${i}`, i <= n);
-    // MIT: from step 2 on, the hemisphere turns over to show the right side.
-    svg.classList.toggle('is-flipped', mode === 'mit' && n >= 2);
     const card = cards.find((c) => c.dataset.modeCard === mode);
     card?.querySelectorAll('.step').forEach((b) => {
       const k = Number(b.dataset.step);

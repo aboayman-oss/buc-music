@@ -175,13 +175,35 @@
 .bsvg.v-med .view--lat { opacity: 0; transform: scale(0.95); pointer-events: none; }
 .bsvg:not(.v-med) .view--med { opacity: 0; transform: translate(0, 14px) scale(1.04); pointer-events: none; }
 
-/* MIT turns the hemisphere over like a coin: the squash through zero reads as a turn. */
-.flip {
+/* MIT shows both hemispheres at once: the side view glides into the left half while the
+   intact right hemisphere, mirrored, settles in beside it, back to back. */
+.lat-main {
   transform-box: view-box;
-  transform-origin: 522px 0;
-  transition: transform 1000ms var(--ease-inout);
+  transform-origin: 0 0;
+  transition: transform 950ms var(--ease-inout);
 }
-.is-flipped .flip { transform: scaleX(-1); }
+.m-mit .lat-main { transform: var(--pair); }
+/* the damaged side steps back a little, so the working side reads first */
+.lat-main .art-stem,
+.lat-main .art-cortex,
+.lat-main .art-lines { transition: opacity 700ms var(--ease-out); }
+.m-mit .lat-main .art-stem,
+.m-mit .lat-main .art-cortex,
+.m-mit .lat-main .art-lines { opacity: 0.62; }
+.hemi-r {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 790px 500px;
+  transform: translate(44px, 0) scale(0.97);
+  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+/* it arrives into the space the left one has just cleared, never on top of it */
+.m-mit .hemi-r {
+  opacity: 1;
+  transform: none;
+  transition: opacity 640ms var(--ease-out) 520ms, transform 900ms var(--ease-out) 520ms;
+}
+.x-midline { fill: none; stroke: rgba(190, 228, 242, 0.22); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 12; }
 
 /* ---- Base art (colours only; geometry from brain-art*.js) ---- */
 .art-cortex { fill: url(#bHemi); }
@@ -206,7 +228,8 @@
 .vflow { fill: none; stroke: #fff1ed; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 3 9; animation: vflow 0.9s linear infinite; }
 @keyframes vflow { to { stroke-dashoffset: -12; } }
 .clot { fill: #5b1820; stroke: var(--coral); stroke-width: 4; }
-.xmark { fill: none; stroke: var(--coral); stroke-width: 8; stroke-linecap: round; }
+.xmark { fill: none; stroke: var(--coral); stroke-width: 15; stroke-linecap: round; }
+.x-arcL { fill: none; stroke: rgba(255, 158, 143, 0.7); stroke-width: 11; stroke-linecap: round; stroke-dasharray: 0.01 3.4; }
 
 /* ---- Activity ---- */
 .core { fill: #e9fdff; }
@@ -260,8 +283,7 @@
 /* ---------- Visibility state machine ---------- */
 .x { opacity: 0; transition: opacity 460ms var(--ease-out); }
 
-.bsvg:not(.v-med):not(.is-flipped) .x-side-l,
-.bsvg.is-flipped .x-side-r,
+.bsvg:not(.v-med):not(.m-mit) .x-side-l,
 .bsvg.v-med .x-med { opacity: 1; }
 
 /* Stroke: the default view */
@@ -271,34 +293,32 @@
 .m-baseline .x-core-label,
 .m-baseline .x-clot-label { opacity: 1; }
 /* the damage stays in view, quieter, while the therapies work around it */
-.m-mit:not(.is-flipped) .x-core,
+.m-mit .x-core,
 .m-mst .x-core { opacity: 0.6; }
 
-/* MIT */
-.m-mit.s1:not(.is-flipped) .x-broca-hurt,
-.m-mit.s1:not(.is-flipped) .x-mark,
-.m-mit.s1:not(.is-flipped) .x-brocaL-label { opacity: 1; }
-.m-mit.s2.is-flipped .x-hand,
-.m-mit.s2.is-flipped .x-hand-label,
-.m-mit.s2.is-flipped .x-aud,
-.m-mit.s2.is-flipped .x-aud-glow,
-.m-mit.s2.is-flipped .x-aud-label { opacity: 1; }
-/* the right side lights up once the turn has finished; leaving is immediate */
-.is-flipped .x-side-r,
-.m-mit.s2.is-flipped .x-hand,
-.m-mit.s2.is-flipped .x-hand-label,
-.m-mit.s2.is-flipped .x-aud,
-.m-mit.s2.is-flipped .x-aud-glow,
-.m-mit.s2.is-flipped .x-aud-label { transition-delay: 700ms; }
-.m-mit.s3.is-flipped .x-arc,
-.m-mit.s3.is-flipped .x-arc-label { opacity: 1; }
-.m-mit.s3.is-flipped .x-arc .link { stroke-dashoffset: 0; }
-.m-mit.s4.is-flipped .x-broca-new,
-.m-mit.s4.is-flipped .x-broca-glow,
-.m-mit.s4.is-flipped .x-brocaR-label { opacity: 1; }
-.m-mit.s4.is-flipped .x-hand-label,
-.m-mit.s4.is-flipped .x-aud-label,
-.m-mit.s4.is-flipped .x-arc-label { opacity: 0.5; }
+/* MIT: both hemispheres. Left: the damage and the blocked route. Right: the network
+   that takes over. Leaving MIT is immediate; arriving waits for the pair to settle. */
+.m-mit .x-pair,
+.m-mit .x-midline { opacity: 1; transition-delay: 620ms; }
+.m-mit.s1 .x-broca-hurt,
+.m-mit.s1 .x-mark,
+.m-mit.s1 .x-brocaL-label { opacity: 1; }
+.m-mit.s1 .x-brocaL-label { transition-delay: 560ms; }
+.m-mit.s2 .x-hand,
+.m-mit.s2 .x-hand-label,
+.m-mit.s2 .x-aud,
+.m-mit.s2 .x-aud-glow,
+.m-mit.s2 .x-aud-label { opacity: 1; }
+.m-mit.s3 .x-arcL,
+.m-mit.s3 .x-arc,
+.m-mit.s3 .x-arc-label { opacity: 1; }
+.m-mit.s3 .x-arc .link { stroke-dashoffset: 0; }
+.m-mit.s4 .x-broca-new,
+.m-mit.s4 .x-broca-glow,
+.m-mit.s4 .x-brocaR-label { opacity: 1; }
+.m-mit.s4 .x-hand-label,
+.m-mit.s4 .x-aud-label,
+.m-mit.s4 .x-arc-label { opacity: 0.5; }
 
 /* Active MST */
 .m-mst.s1 .x-strip,
@@ -350,5 +370,5 @@
 @media (prefers-reduced-motion: reduce) {
   .pulse, .pulse-soft, .breathe, .b-beat, .tap-ring, .flow, .particles, .vflow, .song-note { animation: none !important; }
   .tap-ring { opacity: 0; }
-  .link, .flip { transition: none; }
+  .link, .lat-main, .hemi-r { transition: none !important; }
 }
