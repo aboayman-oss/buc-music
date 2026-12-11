@@ -1,5 +1,6 @@
 // Part 2 · Interactive Therapy Lab (loaded on demand as the lab nears the viewport).
 import { audioSupported } from '../audio/engine.js';
+import { loadKit } from '../audio/percussion.js';
 import { initPML } from './pml-station.js';
 import { initMIT } from './mit-trainer.js';
 import { initMST } from './mst-pads.js';
@@ -30,4 +31,11 @@ export function initLab(lab) {
   safe('anomia', () => initAnomia($('[data-anomia]')));
   safe('sundown', () => initSundown($('[data-sundown]')));
   lab.classList.add('is-ready');
+  // Render the drum kit ahead of time (OfflineAudioContext needs no gesture), so the
+  // first Play / Start / sung cue answers at once instead of after ~0.3–1 s.
+  if (audioSupported) {
+    const warm = () => loadKit().catch(() => {});
+    if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 3000 });
+    else setTimeout(warm, 1200);
+  }
 }

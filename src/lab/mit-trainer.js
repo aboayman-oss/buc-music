@@ -209,16 +209,19 @@ export function initMIT(root) {
   }
 
   // ---- Performance ------------------------------------------------------------------
+  let startSeq = 0;
   async function start() {
     const ctx = audio.unlock();
     if (!ctx) return;
     stopRun();
     score.hidden = true;
+    const seq = ++startSeq;
     try {
       kit = kit || (await loadKit());
     } catch (err) {
       console.error('[mit]', err);
     }
+    if (seq !== startSeq || run) return; // a newer tap took over while the kit loaded
     const st = STAGES[stage];
     const v = VOICES[voiceKey];
     const phrase = PHRASES[phraseKey];
@@ -374,7 +377,15 @@ export function initMIT(root) {
     setActive(-1, 0);
   }
 
-  playBtn.addEventListener('click', () => (run ? stopRun() : start()));
+  // A stop within 350 ms of a start is an accidental double tap, not a decision.
+  let pressedAt = -1e9;
+  playBtn.addEventListener('click', () => {
+    const now = performance.now();
+    if (run && now - pressedAt < 350) return;
+    pressedAt = now;
+    if (run) stopRun();
+    else start();
+  });
 
   buildContour();
   setStage(1);

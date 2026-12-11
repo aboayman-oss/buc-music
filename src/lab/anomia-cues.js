@@ -159,6 +159,7 @@ export function initAnomia(root) {
   let kit = null;
   let release = null;
   let singing = null;
+  let singSeq = 0; // bumps on every start/stop so a sing() waiting on the kit can't start late
 
   initSeg($('[data-seg="an-set"]'), {
     onChange: (v) => {
@@ -265,6 +266,7 @@ export function initAnomia(root) {
   // ---- Melodic cue: sing the word on two pitches, a tap per syllable -------------
   async function sing() {
     stopSinging();
+    const seq = singSeq;
     const w = word();
     const spans = [...melTiles.querySelectorAll('.syl')];
     const ctx = audio.unlock();
@@ -273,11 +275,13 @@ export function initAnomia(root) {
       spans.forEach((sp, i) => setTimeout(() => sp.classList.add('is-on'), 300 + i * SYL_DUR * 1000));
       return;
     }
+    singBtn.disabled = true;
     try {
       kit = kit || (await loadKit());
     } catch {
       /* taps are optional */
     }
+    if (seq !== singSeq) return; // the visitor moved on while the kit loaded
     const t0 = ctx.currentTime + 0.3;
     const out = ctx.createGain();
     out.gain.value = 0.9;
@@ -302,6 +306,7 @@ export function initAnomia(root) {
   }
 
   function stopSinging(fromClaim = false) {
+    singSeq++;
     const s = singing;
     singing = null;
     root.classList.remove('is-singing');

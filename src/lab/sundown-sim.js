@@ -291,6 +291,8 @@ export function initSundown(root) {
     // Sliders
     volOut.textContent = `${st.vol}%`;
     tempoOut.textContent = `${st.bpm} BPM`;
+    vol.setAttribute('aria-valuetext', `${st.vol}%`);
+    tempo.setAttribute('aria-valuetext', `${st.bpm} BPM`);
     vol.style.setProperty('--fill', `${st.vol}%`);
     tempo.style.setProperty('--fill', `${((st.bpm - 56) / (140 - 56)) * 100}%`);
   }

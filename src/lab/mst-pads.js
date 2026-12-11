@@ -179,15 +179,18 @@ export function initMST(root) {
     track.innerHTML = Array.from({ length: SCORED }, (_, i) => `<li data-i="${i}"><span class="sr-only">Beat ${i + 1}</span></li>`).join('');
   }
 
+  let startSeq = 0;
   async function startBeat() {
     const ctx = audio.unlock();
     if (!ctx) return;
     result.hidden = true;
+    const seq = ++startSeq;
     try {
       kit = kit || (await loadKit());
     } catch {
       return;
     }
+    if (seq !== startSeq || beat) return; // a newer tap took over while the kit loaded
     const bpm = Number(tempo.value);
     const ibi = 60 / bpm;
     const t0 = ctx.currentTime + 0.45;
@@ -340,6 +343,14 @@ export function initMST(root) {
     });
   }
 
-  startBtn.addEventListener('click', () => (beat ? cancelBeat() : startBeat()));
+  // A stop within 350 ms of a start is an accidental double tap, not a decision.
+  let pressedAt = -1e9;
+  startBtn.addEventListener('click', () => {
+    const now = performance.now();
+    if (beat && now - pressedAt < 350) return;
+    pressedAt = now;
+    if (beat) cancelBeat();
+    else startBeat();
+  });
   buildTrack();
 }

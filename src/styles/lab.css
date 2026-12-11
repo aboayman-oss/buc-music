@@ -216,7 +216,7 @@
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 40px;
+  height: var(--tap);
   margin: 0;
   background: transparent;
   cursor: pointer;

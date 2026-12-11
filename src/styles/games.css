@@ -102,6 +102,7 @@
   grid-template-rows: minmax(0, 1fr) auto;
   gap: 2px;
   padding: 12% 6% 9%;
+  background: var(--surface-sunk); /* fallback where color-mix() is missing (Safari < 16.2) */
   background: radial-gradient(120% 90% at 50% 25%, color-mix(in srgb, var(--hue) 16%, transparent), transparent 70%), var(--surface-sunk);
   border: 1px solid var(--line-strong);
   border-color: color-mix(in srgb, var(--hue) 45%, transparent);
@@ -115,7 +116,8 @@
 @keyframes mm-pop { 40% { transform: scale(1.07); } 100% { transform: scale(1); } }
 .mcard.is-hint .mcard__back { box-shadow: 0 0 0 2px var(--gold-hi), 0 0 20px -4px var(--gold); animation: mm-hint 1.4s ease-in-out infinite; }
 @keyframes mm-hint { 50% { box-shadow: 0 0 0 2px rgba(243, 217, 164, 0.35), 0 0 6px -4px var(--gold); } }
-.mm__grid:not(.is-idle) .mcard { animation: mm-deal 360ms var(--ease-out) calc(var(--i, 0) * 30ms) backwards; }
+.mm__grid:not(.is-idle) .mcard { animation: mm-deal 360ms var(--ease-out) calc(var(--i, 0) * var(--deal-step, 34ms)) backwards; }
+.mm__grid[data-count='12'] { --deal-step: 24ms; } /* whole cascade stays under 300 ms */
 .mm__grid:not(.is-idle) .mcard.is-matched { animation: mm-pop 420ms var(--ease-out) 200ms both; }
 @keyframes mm-deal { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
 
@@ -168,7 +170,7 @@
 }
 [data-phase='idle'] .sphere { opacity: 0.45; }
 [data-phase='respond'] .sphere { cursor: pointer; }
-[data-phase='respond'] .sphere:active { scale: 0.9; transition-duration: 70ms; }
+[data-phase='respond'] .sphere:active { scale: 0.9; transition-duration: 90ms; }
 .sphere:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
 .sphere.is-target,
 .sphere.is-hit,

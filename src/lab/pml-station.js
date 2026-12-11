@@ -62,6 +62,8 @@ export function initPML(root) {
     }
     volOut.textContent = `${v}%`;
     tempoOut.textContent = `${bpm} BPM`;
+    vol.setAttribute('aria-valuetext', `${v}%`);
+    tempo.setAttribute('aria-valuetext', `${bpm} BPM`);
     // Fill the slider track up to the thumb.
     vol.style.setProperty('--fill', `${v}%`);
     tempo.style.setProperty('--fill', `${((bpm - 56) / (140 - 56)) * 100}%`);
@@ -158,7 +160,15 @@ export function initPML(root) {
     root.classList.toggle('is-playing', state === 'playing');
   }
 
-  playBtn.addEventListener('click', () => (playing ? stop() : play()));
+  // A stop within 350 ms of a start is an accidental double tap, not a decision.
+  let pressedAt = -1e9;
+  playBtn.addEventListener('click', () => {
+    const now = performance.now();
+    if ((playing || busy) && now - pressedAt < 350) return;
+    pressedAt = now;
+    if (playing) stop();
+    else play();
+  });
 
   // ---- Oscilloscope -------------------------------------------------------
   const g = canvas.getContext('2d');

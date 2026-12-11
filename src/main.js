@@ -57,3 +57,6 @@ if (lab) {
   lab.addEventListener('pointerover', loadLab, { once: true, passive: true });
   lab.addEventListener('focusin', loadLab, { once: true });
 }
+
+// Enable smooth in-page scrolling only once the first (hash) landing is done.
+addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('is-loaded'), 300), { once: true });

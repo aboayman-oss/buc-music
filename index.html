@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Targeted Music Therapy in Post-Ischemic Stroke Dementia | BUC</title>
-  <meta name="description" content="Interactive companion to the Badr University in Cairo neuropsychiatric pharmacy poster: explore the science of music therapy after stroke, then try PML, MIT and Active MST yourself." />
+  <meta name="description" content="Interactive companion to the Badr University in Cairo neuropsychiatric pharmacy poster: explore the science of music therapy after stroke, try PML, MIT and Active MST yourself, and play memory, attention and case exercises." />
   <meta name="theme-color" content="#0A2239" />
   <meta name="color-scheme" content="dark" />
   <meta property="og:title" content="Targeted Music Therapy Protocols in Post-Ischemic Stroke Dementia" />
@@ -654,6 +654,7 @@
             <p class="eyebrow"><span class="eyebrow__num">Lab</span> Hands-on</p>
             <h2 class="chapter__title" id="lab-title">Hear it, sing it, play it</h2>
             <p class="chapter__lede">Live audio demos for all three modalities, generated right in your browser, plus cognitive exercises built around the clinical case.</p>
+            <noscript><p class="lab-nojs">The demos and exercises need JavaScript. Turn it on in your browser settings to try them; the science section above works without it.</p></noscript>
           </header>
 
           <div class="sound-tip reveal" data-sound-tip>
@@ -694,13 +695,13 @@
                     <span class="play-btn__label" data-play-label>Play</span>
                   </button>
                   <div class="sliders">
-                    <label class="slider">
+                    <label class="slider" for="pml-vol">
                       <span class="slider__k">Volume <output data-vol-out>50%</output></span>
-                      <input class="slider__input" type="range" min="0" max="100" step="1" value="50" data-volume />
+                      <input class="slider__input" type="range" min="0" max="100" step="1" value="50" data-volume id="pml-vol" />
                     </label>
-                    <label class="slider">
+                    <label class="slider" for="pml-tempo">
                       <span class="slider__k">Tempo <output data-tempo-out>72 BPM</output></span>
-                      <input class="slider__input" type="range" min="56" max="140" step="1" value="72" data-tempo />
+                      <input class="slider__input" type="range" min="56" max="140" step="1" value="72" data-tempo id="pml-tempo" />
                     </label>
                   </div>
                 </div>
@@ -860,7 +861,7 @@
                 <div class="beat__stage">
                   <div class="beat__lights" data-lights aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                   <p class="beat__count" data-beat-count aria-live="polite">Ready when you are</p>
-                  <ol class="beat__track" data-beat-track aria-label="Scored beats"></ol>
+                  <ol class="beat__track" data-beat-track aria-label="Scored beats"><li data-i="0"><span class="sr-only">Beat 1</span></li><li data-i="1"><span class="sr-only">Beat 2</span></li><li data-i="2"><span class="sr-only">Beat 3</span></li><li data-i="3"><span class="sr-only">Beat 4</span></li><li data-i="4"><span class="sr-only">Beat 5</span></li><li data-i="5"><span class="sr-only">Beat 6</span></li><li data-i="6"><span class="sr-only">Beat 7</span></li><li data-i="7"><span class="sr-only">Beat 8</span></li><li data-i="8"><span class="sr-only">Beat 9</span></li><li data-i="9"><span class="sr-only">Beat 10</span></li><li data-i="10"><span class="sr-only">Beat 11</span></li><li data-i="11"><span class="sr-only">Beat 12</span></li></ol>
                 </div>
                 <div class="result beat__result" data-beat-result aria-live="polite" hidden></div>
               </div>
@@ -902,14 +903,14 @@
                 </dl>
               </div>
               <div class="mm__stage">
-                <div class="mm__grid" data-mm-grid></div>
+                <div class="mm__grid is-idle" data-mm-grid><!-- placeholders reserve the dealt grid's height until the lab script loads --><span class="mcard" aria-hidden="true"><span class="mcard__inner"><span class="mcard__face mcard__back"><svg viewBox="0 0 40 40"><path d="M6 15c5-4 9-4 14 0s9 4 14 0M6 22c5-4 9-4 14 0s9 4 14 0M6 29c5-4 9-4 14 0s9 4 14 0"/></svg></span></span></span><span class="mcard" aria-hidden="true"><span class="mcard__inner"><span class="mcard__face mcard__back"><svg viewBox="0 0 40 40"><path d="M6 15c5-4 9-4 14 0s9 4 14 0M6 22c5-4 9-4 14 0s9 4 14 0M6 29c5-4 9-4 14 0s9 4 14 0"/></svg></span></span></span><span class="mcard" aria-hidden="true"><span class="mcard__inner"><span class="mcard__face mcard__back"><svg viewBox="0 0 40 40"><path d="M6 15c5-4 9-4 14 0s9 4 14 0M6 22c5-4 9-4 14 0s9 4 14 0M6 29c5-4 9-4 14 0s9 4 14 0"/></svg></span></span></span><span class="mcard" aria-hidden="true"><span class="mcard__inner"><span class="mcard__face mcard__back"><svg viewBox="0 0 40 40"><path d="M6 15c5-4 9-4 14 0s9 4 14 0M6 22c5-4 9-4 14 0s9 4 14 0M6 29c5-4 9-4 14 0s9 4 14 0"/></svg></span></span></span><span class="mcard" aria-hidden="true"><span class="mcard__inner"><span class="mcard__face mcard__back"><svg viewBox="0 0 40 40"><path d="M6 15c5-4 9-4 14 0s9 4 14 0M6 22c5-4 9-4 14 0s9 4 14 0M6 29c5-4 9-4 14 0s9 4 14 0"/></svg></span></span></span><span class="mcard" aria-hidden="true"><span class="mcard__inner"><span class="mcard__face mcard__back"><svg viewBox="0 0 40 40"><path d="M6 15c5-4 9-4 14 0s9 4 14 0M6 22c5-4 9-4 14 0s9 4 14 0M6 29c5-4 9-4 14 0s9 4 14 0"/></svg></span></span></span><span class="mcard" aria-hidden="true"><span class="mcard__inner"><span class="mcard__face mcard__back"><svg viewBox="0 0 40 40"><path d="M6 15c5-4 9-4 14 0s9 4 14 0M6 22c5-4 9-4 14 0s9 4 14 0M6 29c5-4 9-4 14 0s9 4 14 0"/></svg></span></span></span><span class="mcard" aria-hidden="true"><span class="mcard__inner"><span class="mcard__face mcard__back"><svg viewBox="0 0 40 40"><path d="M6 15c5-4 9-4 14 0s9 4 14 0M6 22c5-4 9-4 14 0s9 4 14 0M6 29c5-4 9-4 14 0s9 4 14 0"/></svg></span></span></span></div>
                 <button class="btn btn--primary mm__start" type="button" data-mm-start>
                   <svg class="ico ico--fill" aria-hidden="true"><use href="#i-play"/></svg>
                   <span data-mm-start-label>Deal the cards</span>
                 </button>
                 <div class="mm__preview" data-mm-preview hidden><span></span></div>
               </div>
-              <p class="game-status" data-mm-status></p>
+              <p class="game-status" data-mm-status>Gentle mode: 8 cards, a 5-second look first, and hints if a pair is hard to find.</p>
               <p class="sr-only" data-mm-live aria-live="polite"></p>
               <div class="result" data-mm-result aria-live="polite" hidden></div>
 
@@ -951,7 +952,7 @@
                   </button>
                 </div>
               </div>
-              <p class="game-status" data-orbit-status aria-live="polite"></p>
+              <p class="game-status" data-orbit-status aria-live="polite">2 of 6 spheres will glow gold. Keep track of them while they move.</p>
               <div class="result" data-orbit-result aria-live="polite" hidden></div>
 
               <aside class="rationale rationale--wide" aria-label="Why this exercise">
@@ -980,12 +981,12 @@
                   <button class="seg__opt" role="tab" aria-selected="false" data-value="music" type="button"><span class="seg__stack">Music words<small>Harder: tip of the tongue</small></span></button>
                   <span class="seg__thumb" aria-hidden="true"></span>
                 </div>
-                <ol class="an-progress" data-an-progress aria-label="Progress"></ol>
+                <ol class="an-progress" data-an-progress aria-label="Progress"><li class="is-now" aria-label="Word 1"></li><li class="" aria-label="Word 2"></li><li class="" aria-label="Word 3"></li><li class="" aria-label="Word 4"></li><li class="" aria-label="Word 5"></li></ol>
               </div>
               <div class="an">
                 <figure class="an-pic" data-an-pic role="img"></figure>
                 <div class="an__side">
-                  <p class="an-prompt" data-an-prompt aria-live="polite"></p>
+                  <p class="an-prompt" data-an-prompt aria-live="polite">What is this called? Say it aloud or in your head.</p>
                   <div class="an-cues" data-an-cues>
                     <div class="cue" data-cue="semantic" hidden>
                       <p class="cue__k"><span class="cue__n">1</span> Meaning cue <small>semantic</small></p>
@@ -1034,8 +1035,8 @@
             </header>
             <div class="demo__body game sd reveal">
               <div class="sd__dial">
-                <svg class="sd-dial" data-sd-dial aria-label="24-hour dial with draggable session handles"></svg>
-                <p class="sd__sun" data-sd-sun></p>
+                <svg class="sd-dial" data-sd-dial viewBox="0 0 320 320" aria-label="24-hour dial with draggable session handles"></svg>
+                <p class="sd__sun" data-sd-sun>Today in Cairo: sunrise <strong class="num">--:--</strong> · sunset <strong class="num">--:--</strong></p>
                 <ul class="sd-legend" aria-hidden="true">
                   <li><i class="lg lg--am"></i>Morning: Active MST + MIT, 30 min</li>
                   <li><i class="lg lg--pm"></i>Evening: Receptive PML, 60 min</li>
@@ -1047,7 +1048,7 @@
               <div class="sd__panel">
                 <div class="sd-chart-wrap">
                   <p class="sd-k">Agitation through the day <span>conceptual model</span></p>
-                  <svg class="sd-chart" data-sd-chart role="img" aria-label="Agitation curve from 06:00 to 24:00, without music and with your plan"></svg>
+                  <svg class="sd-chart" data-sd-chart viewBox="0 0 360 182" role="img" aria-label="Agitation curve from 06:00 to 24:00, without music and with your plan"></svg>
                   <ul class="sd-legend sd-legend--row" aria-hidden="true">
                     <li><i class="lg lg--base"></i>Without music</li>
                     <li><i class="lg lg--plan"></i>Your plan</li>
@@ -1058,16 +1059,16 @@
                   <div><dt>Evening peak, your plan</dt><dd><span class="sd-bar sd-bar--plan" data-sd-plan-bar></span><span class="num" data-sd-plan>0</span></dd></div>
                 </dl>
                 <div class="sliders">
-                  <label class="slider">
+                  <label class="slider" for="sd-vol">
                     <span class="slider__k">Evening volume <output data-sd-vol-out>76%</output></span>
-                    <input class="slider__input" type="range" min="0" max="100" step="1" value="76" data-sd-vol />
+                    <input class="slider__input" type="range" min="0" max="100" step="1" value="76" data-sd-vol id="sd-vol" />
                   </label>
-                  <label class="slider">
+                  <label class="slider" for="sd-tempo">
                     <span class="slider__k">Evening tempo <output data-sd-tempo-out>118 BPM</output></span>
-                    <input class="slider__input" type="range" min="56" max="140" step="1" value="118" data-sd-tempo />
+                    <input class="slider__input" type="range" min="56" max="140" step="1" value="118" data-sd-tempo id="sd-tempo" />
                   </label>
                 </div>
-                <p class="sd-status" data-sd-status aria-live="polite"></p>
+                <p class="sd-status" data-sd-status aria-live="polite"><strong>Overstimulating.</strong> Loud or fast music may heighten agitation in some people with dementia, so the evening climbs instead of settling. Lower the volume or slow the tempo.</p>
                 <button class="btn btn--ghost btn--sm" type="button" data-sd-protocol><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Show the protocol</button>
               </div>
               <div class="result sd__result" data-sd-result aria-live="polite" hidden></div>

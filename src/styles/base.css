@@ -12,8 +12,10 @@ html {
   background: var(--abyss-950);
   color-scheme: dark;
 }
+/* Smooth only after load: a link that opens the page at #section jumps there
+   instantly, so late font or script layout can't leave it short. */
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html.is-loaded { scroll-behavior: smooth; }
 }
 
 body {
