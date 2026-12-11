@@ -123,10 +123,16 @@
 .vig-l { font-size: 12px; font-weight: 700; fill: var(--gold-hi); }
 .vig-cap { font-size: 8px; fill: var(--ink-4); letter-spacing: 0.06em; }
 .vig-night, .vig-moon { opacity: 0; }
-.vig-calm { opacity: 0; transition: opacity 400ms var(--ease-out); }
-.vig-jag { transition: opacity 300ms var(--ease-out); }
-.symptom.is-open .vig-calm { opacity: 1; }
-.symptom.is-open .vig-jag { opacity: 0; }
+/* Agitation responds to the tap on purpose: music starts (the note), the restless
+   trace flattens and fades, and a calm wave takes over. Opacity and scale live on
+   wrapper groups and the scrolling on the paths, so no element animates both. */
+.agi-jag { transform-box: view-box; transform-origin: 48px 36px; transition: opacity 520ms var(--ease-out), transform 700ms var(--ease-out); }
+.agi-calm { opacity: 0; transition: opacity 360ms var(--ease-out); }
+.agi-note { opacity: 0; transform: translateY(5px); transition: opacity 360ms var(--ease-out), transform 480ms var(--ease-out); }
+.symptom.is-open .agi-jag { opacity: 0; transform: scaleY(0.2); }
+.symptom.is-open .agi-calm { opacity: 1; transition-duration: 520ms; transition-delay: 180ms; }
+.symptom.is-open .agi-note { opacity: 1; transform: none; }
+.symptom__see { display: block; margin-top: 6px; color: var(--ink-3); }
 
 /* Each vignette is one seamless story loop: its 0% and 100% frames are identical. */
 .symptoms.is-active .vig-sun { animation: sd-sun 8s var(--ease-inout) infinite; }
@@ -239,6 +245,8 @@
 .mvis-beat > circle:first-child { fill: var(--surface-3); stroke: var(--line-strong); transform-box: fill-box; transform-origin: center; }
 .mvis-beat use, .mvis-line { fill: none; stroke: var(--gold-hi); stroke-width: 1.8; stroke-linecap: round; color: var(--gold-hi); }
 .mvis-fill { fill: var(--gold-hi); }
+.mvis-clap .pc-h { fill: #10304b; stroke: var(--gold-hi); stroke-width: 4.4; stroke-linejoin: round; }
+.mvis-clap .pc-front .pc-h { fill: #1d4c6e; }
 .mvis-ticks rect { fill: var(--line-strong); }
 .modal-compare.is-active .mvis-beat > circle:first-child { animation: hit 1.875s var(--ease-out) infinite; animation-delay: calc(var(--d) * 0.625s); }
 .modal-compare.is-active .mvis-ticks rect { animation: tick 1.875s steps(1) infinite; animation-delay: calc(var(--d) * 0.625s); }

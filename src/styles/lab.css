@@ -572,14 +572,22 @@
 .pm-l ellipse, .pm-r ellipse { fill: rgba(255, 158, 143, 0.22); stroke: var(--coral); stroke-width: 2.5; }
 .pm-l path, .pm-r path { stroke: var(--coral); stroke-width: 7; stroke-linecap: round; }
 .pm-dots { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; opacity: 0.7; }
-.pc-f { fill: #163a57; stroke: var(--cyan-soft); stroke-width: 2.2; stroke-linejoin: round; }
-.pad--clap.is-hit .pc-side--l { animation: clap-l 240ms var(--ease-out); }
-.pad--clap.is-hit .pc-side--r { animation: clap-r 240ms var(--ease-out); }
-@keyframes clap-l { 0% { transform: translateX(3px); } 100% { transform: none; } }
-@keyframes clap-r { 0% { transform: translateX(-3px); } 100% { transform: none; } }
-.pc-burst { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; opacity: 0.5; }
-.pad--clap.is-hit .pc-burst { animation: burst 300ms var(--ease-out); }
-@keyframes burst { from { opacity: 1; } to { opacity: 0.5; } }
+/* Clap: two hands in profile, the front one swinging in from the wrist. */
+.pc-h { fill: #1f5a80; stroke: var(--cyan-soft); stroke-width: 2.4; stroke-linejoin: round; }
+.pc-back .pc-h { fill: #10304b; }
+.pc-l { fill: none; stroke: var(--cyan-soft); stroke-width: 1.5; stroke-linecap: round; opacity: 0.6; }
+.pc-burst, .pc-swish { fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linecap: round; opacity: 0.5; }
+.pc-swish { opacity: 0.4; }
+.pc-front { transform-box: fill-box; transform-origin: 82% 86%; }
+.pc-back { transform-box: fill-box; transform-origin: 30% 100%; }
+.pad--clap.is-hit .pc-front { animation: clap-front 260ms var(--ease-out); }
+.pad--clap.is-hit .pc-back { animation: clap-back 260ms var(--ease-out); }
+.pad--clap.is-hit .pc-burst { animation: clap-burst 320ms var(--ease-out); }
+.pad--clap.is-hit .pc-swish { animation: clap-swish 260ms var(--ease-out); }
+@keyframes clap-front { 0% { transform: rotate(12deg); } 55% { transform: rotate(-1.5deg); } 100% { transform: none; } }
+@keyframes clap-back { 0%, 30% { transform: none; } 55% { transform: rotate(-2deg); } 100% { transform: none; } }
+@keyframes clap-burst { 0%, 35% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+@keyframes clap-swish { 0% { opacity: 1; transform: translateX(4px); } 100% { opacity: 0.4; transform: none; } }
 .mst { display: grid; gap: 22px; }
 .mst > .rationale--wide { margin-top: 0; }
 .mst__go { display: flex; gap: 10px; align-items: center; }
