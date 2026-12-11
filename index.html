@@ -38,6 +38,10 @@
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7.5 15 3.5-4 3 2.5L19 8"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 6M18 14.2a5.7 5.7 0 0 1 3 5.3"/></symbol>
     <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="14" r="2.2"/><circle cx="12" cy="8" r="2.2"/><circle cx="19" cy="15.5" r="2.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.6a1.5 1.5 0 0 1 3 0V11M11 10.6V4.2a1.5 1.5 0 0 1 3 0V11M14 10.6V5.6a1.5 1.5 0 0 1 3 0V12M17 9.6a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1.2a6 6 0 0 1-4.6-2.2l-3-3.9a1.6 1.6 0 0 1 2.4-2.1L8 14.4"/></symbol>
+    <symbol id="i-metronome" viewBox="0 0 24 24"><path d="M9.2 3.5h5.6L19 20.5H5L9.2 3.5Z"/><path d="m12 15.5 4.5-8.5M7 16.5h10"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   </svg>
 
@@ -649,17 +653,238 @@
           <header class="chapter__head reveal">
             <p class="eyebrow"><span class="eyebrow__num">Lab</span> Hands-on</p>
             <h2 class="chapter__title" id="lab-title">Hear it, sing it, play it</h2>
-            <p class="chapter__lede">Live audio demos for all three modalities, plus cognitive exercises built around the clinical case.</p>
+            <p class="chapter__lede">Live audio demos for all three modalities, generated right in your browser, plus cognitive exercises built around the clinical case.</p>
           </header>
-          <ul class="lab-index">
-            <li id="lab-pml" class="lab-card reveal" style="--i:0"><span class="lab-card__k">Demo A</span><strong>Receptive PML listening station</strong><span class="soon">In the next build</span></li>
-            <li id="lab-mit" class="lab-card reveal" style="--i:1"><span class="lab-card__k">Demo B</span><strong>MIT trainer + left-hand tap pad</strong><span class="soon">In the next build</span></li>
-            <li id="lab-mst" class="lab-card reveal" style="--i:2"><span class="lab-card__k">Demo C</span><strong>Active MST percussion pads</strong><span class="soon">In the next build</span></li>
-            <li id="lab-memory" class="lab-card reveal" style="--i:3"><span class="lab-card__k">Game</span><strong>Memory card match</strong><span class="soon">In the next build</span></li>
-            <li id="lab-orbit" class="lab-card reveal" style="--i:4"><span class="lab-card__k">Game</span><strong>Orbiting spheres tracker</strong><span class="soon">In the next build</span></li>
-            <li id="lab-anomia" class="lab-card reveal" style="--i:5"><span class="lab-card__k">Case exercise</span><strong>Anomia word-finding &amp; cue trainer</strong><span class="soon">In the next build</span></li>
-            <li id="lab-sundowning" class="lab-card reveal" style="--i:6"><span class="lab-card__k">Case exercise</span><strong>Sundowning timing simulator</strong><span class="soon">In the next build</span></li>
-          </ul>
+
+          <div class="sound-tip reveal" data-sound-tip>
+            <span class="sound-tip__icon" aria-hidden="true"><svg class="ico"><use href="#i-headphones"/></svg></span>
+            <p data-sound-tip-text><strong>Sound on.</strong> Audio starts only when you press play or tap a pad. Headphones recommended, as in the case’s evening listening session.</p>
+          </div>
+
+          <!-- ===== Demo A · PML ===== -->
+          <article class="demo demo--pml" id="lab-pml" data-pml data-audio-demo aria-labelledby="pml-title">
+            <header class="demo__head reveal">
+              <p class="demo__k"><span class="demo__badge">A</span> Receptive PML <span class="demo__k-full">Personalized Music Listening</span></p>
+              <h3 class="demo__title" id="pml-title">Listening station</h3>
+              <p class="demo__lede">Passive listening to familiar, autobiographically relevant songs tailored by age. Switch the listener to hear how the music changes.</p>
+            </header>
+            <div class="demo__body pml reveal">
+              <div class="pml__player">
+                <div class="seg seg--two" role="tablist" aria-label="Choose the listener" data-seg="age">
+                  <button class="seg__opt" role="tab" aria-selected="true" data-value="older" type="button"><span class="seg__stack">Older adult<small>1970s–80s favorites</small></span></button>
+                  <button class="seg__opt" role="tab" aria-selected="false" data-value="younger" type="button"><span class="seg__stack">Younger patient<small>Contemporary songs</small></span></button>
+                  <span class="seg__thumb" aria-hidden="true"></span>
+                </div>
+
+                <div class="scope" data-scope-wrap data-age="older">
+                  <canvas class="scope__canvas" data-scope aria-hidden="true"></canvas>
+                  <div class="scope__info">
+                    <span class="scope__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                    <div>
+                      <p class="scope__title" data-track-title>Era sketch: 1970s–80s soft soul</p>
+                      <p class="scope__meta" data-track-meta>Original · electric piano, strings, flute &amp; brushes</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pml__controls">
+                  <button class="play-btn" type="button" data-play aria-pressed="false">
+                    <svg class="ico ico--fill play-btn__i-play" aria-hidden="true"><use href="#i-play"/></svg>
+                    <svg class="ico ico--fill play-btn__i-stop" aria-hidden="true"><use href="#i-stop"/></svg>
+                    <span class="play-btn__label" data-play-label>Play</span>
+                  </button>
+                  <div class="sliders">
+                    <label class="slider">
+                      <span class="slider__k">Volume <output data-vol-out>50%</output></span>
+                      <input class="slider__input" type="range" min="0" max="100" step="1" value="50" data-volume />
+                    </label>
+                    <label class="slider">
+                      <span class="slider__k">Tempo <output data-tempo-out>72 BPM</output></span>
+                      <input class="slider__input" type="range" min="56" max="140" step="1" value="72" data-tempo />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="comfort" data-comfort data-zone="calm">
+                  <div class="comfort__head">
+                    <p class="comfort__k">Comfort guide</p>
+                    <p class="comfort__level" aria-hidden="true"><span>Output</span><span class="meter"><span class="meter__fill" data-meter></span></span></p>
+                  </div>
+                  <div class="comfort__scale" aria-hidden="true">
+                    <span>Calming</span><span>Engaging</span><span>Over&shy;stimulating</span>
+                    <i class="comfort__mark" data-comfort-mark></i>
+                  </div>
+                  <p class="comfort__text" data-comfort-text aria-live="polite"><strong>Calming.</strong> Slow, soft listening suits the evening session, 1 hr before sundowning.</p>
+                  <p class="comfort__fine">A teaching guide built on the poster’s advice to tune volume &amp; tempo, not a validated clinical threshold.</p>
+                </div>
+              </div>
+
+              <aside class="rationale" aria-label="Clinical rationale for PML">
+                <p class="rationale__k"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg> Clinical rationale</p>
+                <p class="rationale__lead">Intact musical memory networks (SMA &amp; anterior cingulate) activate the hippocampus &amp; limbic system, boosting mesolimbic dopamine.</p>
+                <dl class="rationale__list">
+                  <div><dt>Targets</dt><dd>Agitation, anxiety, depression &amp; memory recall</dd></div>
+                  <div><dt>In the case</dt><dd>Evening · 45–60 min daily (1 hr pre-sunset), familiar 1970s–80s youth favorites via headphones</dd></div>
+                  <div><dt>Pharmacist</dt><dd>Optimizing timing (1 hr pre-sundowning), volume &amp; tempo to prevent sensory overstimulation</dd></div>
+                </dl>
+                <p class="rationale__note">Both pieces are short original compositions synthesized live to suggest each era’s sound. Real PML uses the person’s own favorite recordings, chosen with family.<a class="cite" href="#ref-gerdner">[7]</a></p>
+                <a class="link-cta" href="#case">See the evening protocol <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </aside>
+            </div>
+          </article>
+
+          <!-- ===== Demo B · MIT ===== -->
+          <article class="demo demo--mit" id="lab-mit" data-mit data-audio-demo aria-labelledby="mit-title">
+            <header class="demo__head reveal">
+              <p class="demo__k"><span class="demo__badge">B</span> MIT <span class="demo__k-full">Melodic Intonation Therapy</span></p>
+              <h3 class="demo__title" id="mit-title">Melodic intonation trainer</h3>
+              <p class="demo__lede">Using musical pitch &amp; rhythm to turn speech into singing for post-stroke aphasia. Each phrase is intoned on two pitches, stressed syllables high, with one left-hand tap per syllable.<a class="cite" href="#ref-norton">[2]</a></p>
+            </header>
+            <div class="demo__body mit reveal">
+              <div class="seg seg--three" role="tablist" aria-label="Choose a phrase" data-seg="phrase">
+                <button class="seg__opt" role="tab" aria-selected="true" data-value="water" type="button">I want water</button>
+                <button class="seg__opt" role="tab" aria-selected="false" data-value="family" type="button">Call my family</button>
+                <button class="seg__opt" role="tab" aria-selected="false" data-value="light" type="button">Turn on the light</button>
+                <span class="seg__thumb" aria-hidden="true"></span>
+              </div>
+
+              <div class="mit__stage">
+                <svg class="contour" data-contour viewBox="0 0 360 168" role="img" aria-label="Pitch contour"></svg>
+              </div>
+
+              <ol class="mit__steps" data-mit-steps aria-label="MIT steps">
+                <li><button class="mstep" type="button" data-stage="1" aria-pressed="true"><span class="mstep__n">1</span><span class="mstep__t"><strong>Listen</strong><small>The therapist sings &amp; taps</small></span></button></li>
+                <li><button class="mstep" type="button" data-stage="2" aria-pressed="false"><span class="mstep__n">2</span><span class="mstep__t"><strong>Sing &amp; tap</strong><small>Join in, tap each syllable</small></span></button></li>
+                <li><button class="mstep" type="button" data-stage="3" aria-pressed="false"><span class="mstep__n">3</span><span class="mstep__t"><strong>Support fades</strong><small>The voice drops out</small></span></button></li>
+                <li><button class="mstep" type="button" data-stage="4" aria-pressed="false"><span class="mstep__n">4</span><span class="mstep__t"><strong>Toward speech</strong><small>Faster, closer to talking</small></span></button></li>
+              </ol>
+
+              <div class="mit__go">
+                <button class="btn btn--primary mit__play" type="button" data-mit-play>
+                  <svg class="ico ico--fill" aria-hidden="true"><use href="#i-play"/></svg>
+                  <span data-mit-play-label>Play step 1</span>
+                </button>
+                <div class="seg seg--two seg--compact" role="tablist" aria-label="Voice pitch" data-seg="pitch">
+                  <button class="seg__opt" role="tab" aria-selected="true" data-value="low" type="button">Deeper voice</button>
+                  <button class="seg__opt" role="tab" aria-selected="false" data-value="high" type="button">Higher voice</button>
+                  <span class="seg__thumb" aria-hidden="true"></span>
+                </div>
+              </div>
+              <p class="mit__hint" data-mit-hint aria-live="polite">Press play and listen first. Watch which syllables go high.</p>
+
+              <div class="mit__tap">
+                <button class="tap-pad" type="button" data-tap-pad aria-label="Left-hand tap pad: tap once per syllable">
+                  <span class="tap-pad__ring" aria-hidden="true"></span>
+                  <svg class="ico tap-pad__ico" aria-hidden="true"><use href="#i-hand"/></svg>
+                  <span class="tap-pad__k">Left hand</span>
+                  <span class="tap-pad__sub" data-tap-sub>Tap once per syllable</span>
+                </button>
+                <figure class="minibrain" data-minibrain aria-hidden="true">
+                  <svg viewBox="0 0 200 176">
+                    <path class="mb-hemi" d="M97 14C58 12 26 40 24 88c-2 44 26 74 73 74Z"/>
+                    <path class="mb-hemi mb-hemi--r" d="M103 14c39-2 71 26 73 74 2 44-26 74-73 74Z"/>
+                    <path class="mb-sulcus" d="M94 98c-12-6-22 2-34-8s-22-4-34-12M106 98c12-6 22 2 34-8s22-4 34-12"/>
+                    <ellipse class="mb-lesion" cx="48" cy="70" rx="20" ry="15"/>
+                    <circle class="mb-node mb-node--broca-l" cx="44" cy="66" r="6"/>
+                    <path class="mb-flow" d="M146 104C162 96 166 82 158 68"/>
+                    <circle class="mb-node mb-node--motor" cx="146" cy="104" r="7"/>
+                    <circle class="mb-node mb-node--broca" cx="156" cy="66" r="8"/>
+                    <text class="mb-t" x="16" y="22">L</text>
+                    <text class="mb-t" x="176" y="22">R</text>
+                  </svg>
+                  <figcaption>Left-hand taps engage the <strong>right</strong> hemisphere, the side MIT recruits for speech (right Broca’s area).</figcaption>
+                </figure>
+              </div>
+
+              <div class="result mit__score" data-mit-score aria-live="polite" hidden></div>
+
+              <details class="learn">
+                <summary>How MIT is done in practice</summary>
+                <p>Phrases are intoned on two pitches about a minor third apart (for example middle C and the A below), following the words’ natural stress. Voicing is slow and continuous, with sustained vowels. The therapist taps the patient’s left hand once per syllable. Levels progress from 2–3 syllable words to longer phrases while therapist support is reduced.<a class="cite" href="#ref-norton">[2]</a></p>
+                <p>Left-hand tapping may engage a right-hemisphere sensorimotor network for hand and mouth, and, like a metronome, paces each syllable.<a class="cite" href="#ref-norton">[2]</a><a class="cite" href="#ref-schlaug">[3]</a></p>
+                <p>This trainer is a simplified demonstration with a synthesized voice. MIT is delivered by a trained speech-language or music therapist.</p>
+              </details>
+            </div>
+          </article>
+
+          <!-- ===== Demo C · Active MST ===== -->
+          <article class="demo demo--mst" id="lab-mst" data-mst data-audio-demo aria-labelledby="mst-title">
+            <header class="demo__head reveal">
+              <p class="demo__k"><span class="demo__badge">C</span> Active MST <span class="demo__k-full">Music-Supported Therapy</span></p>
+              <h3 class="demo__title" id="mst-title">Rhythm pads</h3>
+              <p class="demo__lede">Active rhythmic engagement using simple percussion or guided body percussion. Play freely, then follow the beat.</p>
+            </header>
+            <div class="demo__body mst reveal">
+              <div class="pads" data-pads>
+                <button class="pad pad--drum" type="button" data-pad="drum" aria-label="Hand drum: centre for bass, edge for tone">
+                  <span class="pad__face" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" class="pad__art"><circle class="pd-rim" cx="60" cy="60" r="52"/><circle class="pd-skin" cx="60" cy="60" r="45"/><circle class="pd-zone" cx="60" cy="60" r="26"/><circle class="pd-dot" cx="60" cy="60" r="3"/></svg>
+                  </span>
+                  <span class="pad__name">Hand drum</span>
+                  <span class="pad__hint">Centre: bass · Edge: tone</span>
+                </button>
+                <button class="pad pad--maracas" type="button" data-pad="maracas" aria-label="Maracas">
+                  <span class="pad__face" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" class="pad__art"><g class="pm-l"><ellipse cx="44" cy="42" rx="17" ry="21" transform="rotate(-24 44 42)"/><path d="M52 60 66 96"/></g><g class="pm-r"><ellipse cx="78" cy="40" rx="17" ry="21" transform="rotate(22 78 40)"/><path d="M70 58 56 96"/></g><path class="pm-dots" d="M38 38h.01M46 46h.01M42 30h.01M80 34h.01M74 44h.01M84 46h.01"/></svg>
+                  </span>
+                  <span class="pad__name">Maracas</span>
+                  <span class="pad__hint">Shake on the beat</span>
+                </button>
+                <button class="pad pad--clap" type="button" data-pad="clap" aria-label="Rhythmic clapping">
+                  <span class="pad__face" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" class="pad__art"><g class="pc-hand" transform="rotate(10 46 96)"><rect x="34" y="32" width="24" height="64" rx="12"/><path d="M34 74c-7-1-12-7-12-15"/></g><g class="pc-hand" transform="rotate(-10 74 96)"><rect x="62" y="32" width="24" height="64" rx="12"/><path d="M86 74c7-1 12-7 12-15"/></g><path class="pc-burst" d="M60 21V9M47 24l-6-8M73 24l6-8"/></svg>
+                  </span>
+                  <span class="pad__name">Clap</span>
+                  <span class="pad__hint">Body percussion</span>
+                </button>
+              </div>
+              <p class="pads__meta" data-latency>Tap a pad to start the sound.</p>
+
+              <div class="beat" data-beat>
+                <div class="beat__intro">
+                  <h4 class="beat__title"><svg class="ico" aria-hidden="true"><use href="#i-metronome"/></svg> Follow the beat</h4>
+                  <p>Tap any pad on every click: 4 count-in beats, then 12 beats scored for timing and steadiness.</p>
+                </div>
+                <div class="beat__controls">
+                  <div class="seg seg--three seg--compact" role="tablist" aria-label="Tempo" data-seg="tempo">
+                    <button class="seg__opt" role="tab" aria-selected="true" data-value="72" type="button">72 BPM</button>
+                    <button class="seg__opt" role="tab" aria-selected="false" data-value="96" type="button">96 BPM</button>
+                    <button class="seg__opt" role="tab" aria-selected="false" data-value="120" type="button">120 BPM</button>
+                    <span class="seg__thumb" aria-hidden="true"></span>
+                  </div>
+                  <button class="btn btn--primary" type="button" data-beat-start>
+                    <svg class="ico ico--fill" aria-hidden="true"><use href="#i-play"/></svg>
+                    <span data-beat-label>Start</span>
+                  </button>
+                </div>
+                <div class="beat__stage">
+                  <div class="beat__lights" data-lights aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  <p class="beat__count" data-beat-count aria-live="polite">Ready when you are</p>
+                  <ol class="beat__track" data-beat-track aria-label="Scored beats"></ol>
+                </div>
+                <div class="result beat__result" data-beat-result aria-live="polite" hidden></div>
+              </div>
+
+              <aside class="rationale rationale--wide" aria-label="Clinical rationale for Active MST">
+                <p class="rationale__k"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg> Clinical rationale</p>
+                <p class="rationale__lead">Promotes functional reorganization of frontoparietal attention networks, improving working memory &amp; sensorimotor integration.</p>
+                <dl class="rationale__list">
+                  <div><dt>Targets</dt><dd>Executive dysfunction &amp; poor attention</dd></div>
+                  <div><dt>In the case</dt><dd>Morning · 30 min, 3×/wk: hand drums, maracas &amp; rhythmic clapping, alongside MIT</dd></div>
+                </dl>
+              </aside>
+            </div>
+          </article>
+
+          <div class="lab-next">
+            <h3 class="subhead">Cognitive exercises <span>Arriving in the next build</span></h3>
+            <ul class="lab-index">
+              <li id="lab-memory" class="lab-card reveal" style="--i:0"><span class="lab-card__k">Game</span><strong>Memory card match</strong><span class="soon">In the next build</span></li>
+              <li id="lab-orbit" class="lab-card reveal" style="--i:1"><span class="lab-card__k">Game</span><strong>Orbiting spheres tracker</strong><span class="soon">In the next build</span></li>
+              <li id="lab-anomia" class="lab-card reveal" style="--i:2"><span class="lab-card__k">Case exercise</span><strong>Anomia word-finding &amp; cue trainer</strong><span class="soon">In the next build</span></li>
+              <li id="lab-sundowning" class="lab-card reveal" style="--i:3"><span class="lab-card__k">Case exercise</span><strong>Sundowning timing simulator</strong><span class="soon">In the next build</span></li>
+            </ul>
+          </div>
         </div>
       </section>
     </div>
@@ -689,6 +914,7 @@
           <li id="ref-gerdner">Gerdner LA. Evidence-based guideline: individualized music for persons with dementia (5th ed., 2013). <a href="https://med.stanford.edu/sgec/Individualized-Music-in-Persons-with-ADRD.html" target="_blank" rel="noopener">Stanford SGEC overview</a>; primary trial: Gerdner LA, <em>Int Psychogeriatr</em>, 2000, <a href="https://pubmed.ncbi.nlm.nih.gov/10798453/" target="_blank" rel="noopener">PubMed 10798453</a></li>
           <li id="ref-moca">Nasreddine ZS et al. The Montreal Cognitive Assessment, MoCA: a brief screening tool for mild cognitive impairment. <em>J Am Geriatr Soc</em>, 2005. <a href="https://pubmed.ncbi.nlm.nih.gov/15817019/" target="_blank" rel="noopener">PubMed 15817019</a></li>
           <li id="ref-npi">Cummings JL. The Neuropsychiatric Inventory: assessing psychopathology in dementia patients. <em>Neurology</em>, 1997. <a href="https://pubmed.ncbi.nlm.nih.gov/9153155/" target="_blank" rel="noopener">PubMed 9153155</a></li>
+          <li id="ref-repp">Repp BH, Su YH. Sensorimotor synchronization: a review of recent research (2006–2012). <em>Psychon Bull Rev</em>, 2013. <a href="https://pubmed.ncbi.nlm.nih.gov/23397235/" target="_blank" rel="noopener">PubMed 23397235</a></li>
         </ol>
       </details>
 

@@ -645,7 +645,6 @@
   border-radius: var(--radius-m);
   background: var(--surface-1);
   border: 1px dashed var(--line-strong);
-  scroll-margin-top: calc(var(--header-h) + 20px);
 }
 .lab-card:target { border-color: var(--glow); border-style: solid; }
 .lab-card__k { font-size: var(--step--2); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--glow); }

@@ -8,9 +8,10 @@ import './styles/layout.css';
 import './styles/components.css';
 import './styles/brain.css';
 import './styles/sections.css';
+import './styles/lab.css';
 
 import { initNav } from './core/nav.js';
-import { initReveal } from './core/observe.js';
+import { initReveal, onceVisible } from './core/observe.js';
 import { initHeroWaves } from './science/hero-waves.js';
 import { initBrain } from './science/brain.js';
 import { initChallenge } from './science/challenge.js';
@@ -37,3 +38,21 @@ safe('modalities', () => initModalities($('[data-modalities]')));
 safe('case', () => initCase($('#case')));
 safe('pharmacist', () => initPharmacist($('[data-pharm]')));
 safe('reveal', () => initReveal());
+
+// The audio lab is code-split: it loads as the visitor approaches Part 2, so the
+// science half stays light on a first scan of the QR code.
+const lab = $('#lab');
+if (lab) {
+  let loading = false;
+  const loadLab = () => {
+    if (loading) return;
+    loading = true;
+    import('./lab/index.js')
+      .then((m) => m.initLab(lab))
+      .catch((err) => console.error('[lab]', err));
+  };
+  onceVisible(lab, loadLab, { threshold: 0, rootMargin: '900px 0px 900px 0px' });
+  // Any touch or focus inside the lab before it loads also triggers it.
+  lab.addEventListener('pointerover', loadLab, { once: true, passive: true });
+  lab.addEventListener('focusin', loadLab, { once: true });
+}
