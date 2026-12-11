@@ -15,7 +15,7 @@ export function initHeroWaves(canvas) {
   let visible = true;
   const ripples = [];
   const start = performance.now();
-  // First-open intro: the staff stays hidden, then unfolds from one line into five.
+  // Opening intro: the staff stays hidden, then unfolds from one line into five.
   let revealAt = document.documentElement.classList.contains('has-intro') ? Infinity : -Infinity;
   let revealDur = 1;
   const revealed = (now) =>

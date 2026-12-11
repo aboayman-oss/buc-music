@@ -36,8 +36,8 @@ safe('nav', initNav);
 let waves;
 safe('hero', () => (waves = initHeroWaves($('[data-hero-waves]'))));
 
-// First-open intro: its own chunk, fetched only on a first visit (alongside the fonts,
-// behind the preloader) or when someone asks to replay it from the footer.
+// Opening intro: its own chunk, fetched alongside the fonts behind the preloader (cached
+// after the first visit), or when someone replays it from the footer.
 safe('intro', () => {
   const html = document.documentElement;
   let intro = null;

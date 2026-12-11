@@ -1,7 +1,7 @@
 /* ==========================================================
-   First-open intro (src/core/intro.js)
-   <html class="has-intro intro-lock"> is set in <head> before first paint, only on a
-   first visit with no deep link and motion allowed. The overlay is transparent:
+   Opening intro (src/core/intro.js)
+   <html class="has-intro intro-lock"> is set in <head> before first paint on every
+   open with no deep link and motion allowed. The overlay is transparent:
    the page's own ocean background and hero sit behind it the whole time.
    ========================================================== */
 

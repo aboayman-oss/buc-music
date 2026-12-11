@@ -1,4 +1,4 @@
-// First-open intro. Plays once per visitor (never for deep links or reduced motion):
+// Opening intro. Plays each time the page is opened (never for deep links or reduced motion):
 //   a calm pulse line -> a stroke breaks it -> music notes heal it into a sound wave ->
 //   the wave draws the brain -> the title rises and glides into the real hero.
 // The title, hero copy, top bar and staff lines are the page's own elements, so the
@@ -6,7 +6,6 @@
 // The only way out early is the Skip button (or Esc): stray taps and swipes do nothing.
 import { LATERAL } from '../science/brain-art.js';
 
-const KEY = 'buc-intro-v1';
 const html = document.documentElement;
 const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
 const EASE_INOUT = 'cubic-bezier(0.65, 0, 0.35, 1)';
@@ -508,7 +507,7 @@ function runScene(sc, hooks) {
 }
 
 /* ---------------- controller ---------------- */
-// Loaded on demand (first visit, or "Replay the intro"); returns { first, replay }.
+// Loaded on demand (each open, or "Replay the intro"); returns { first, replay }.
 export function createIntro({ waves } = {}) {
   const box = document.querySelector('[data-intro]');
   const hero = document.querySelector('.hero');
@@ -739,11 +738,6 @@ export function createIntro({ waves } = {}) {
     const clear = () => phase === 'done' && (scene.textContent = '');
     if ('requestIdleCallback' in window) requestIdleCallback(clear, { timeout: 3000 });
     else setTimeout(clear, 1500);
-    try {
-      localStorage.setItem(KEY, '1');
-    } catch {
-      /* storage blocked: it will simply play again next time */
-    }
   }
 
   let built = null;

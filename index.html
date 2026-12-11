@@ -12,14 +12,13 @@
   <meta property="og:type" content="website" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script>
-    // First-open intro: decided before first paint so the hero never flashes.
-    // Not for deep links or reduced motion; "?intro" replays it on purpose.
+    // Opening intro: decided before first paint so the hero never flashes.
+    // Plays on every open (Skip is always there), but never for deep links or reduced motion.
     (function (d) {
       d.classList.add('js');
       try {
         var deep = location.hash && location.hash !== '#' && location.hash !== '#top';
         if (deep || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        if (!/[?&]intro(?:[=&]|$)/.test(location.search) && localStorage.getItem('buc-intro-v1')) return;
         d.classList.add('has-intro', 'intro-lock');
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         // Safety net: if the app never takes over, never leave the page covered.
@@ -31,7 +30,7 @@
   </script>
 </head>
 <body>
-  <!-- ============ FIRST-OPEN INTRO (shown only when <html> has .has-intro) ============ -->
+  <!-- ============ OPENING INTRO (shown only when <html> has .has-intro) ============ -->
   <div class="intro" data-intro>
     <div class="intro__curtain" aria-hidden="true"></div>
     <div class="intro__loader" aria-hidden="true">
