@@ -15,6 +15,11 @@ export function initHeroWaves(canvas) {
   let visible = true;
   const ripples = [];
   const start = performance.now();
+  // First-open intro: the staff stays hidden, then unfolds from one line into five.
+  let revealAt = document.documentElement.classList.contains('has-intro') ? Infinity : -Infinity;
+  let revealDur = 1;
+  const revealed = (now) =>
+    revealAt === -Infinity ? 1 : revealAt === Infinity ? 0 : Math.min(1, Math.max(0, (now - revealAt) / revealDur));
 
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -37,7 +42,12 @@ export function initHeroWaves(canvas) {
   const draw = (now) => {
     const t = motion.reduced ? 0 : (now - start) / 1000;
     ctx.clearRect(0, 0, w, h);
-    const gap = Math.max(12, Math.min(24, h * 0.034));
+    const rv = revealed(now);
+    if (rv <= 0) return;
+    const spread = rv >= 1 ? 1 : 1 - Math.pow(1 - rv, 3);
+    const xEnd = rv >= 1 ? w + 10 : -10 + (w + 20) * Math.min(1, spread * 1.25);
+    ctx.globalAlpha = rv >= 1 ? 1 : Math.min(1, rv * 1.8);
+    const gap = Math.max(12, Math.min(24, h * 0.034)) * (0.1 + 0.9 * spread);
     const step = w < 600 ? 5 : 6;
 
     // purge old ripples
@@ -55,7 +65,7 @@ export function initHeroWaves(canvas) {
       ctx.strokeStyle = grad;
       ctx.lineWidth = gold ? 1.6 : 1.15;
       ctx.beginPath();
-      for (let x = -10; x <= w + 10; x += step) {
+      for (let x = -10; x <= xEnd; x += step) {
         const breathe = 1 + 0.22 * Math.sin(x * 0.0035 + t * 0.35);
         let y =
           centerY(x) +
@@ -124,4 +134,20 @@ export function initHeroWaves(canvas) {
   else window.addEventListener('resize', resize);
   resize();
   play();
+
+  return {
+    hide() {
+      revealAt = Infinity;
+      ctx.clearRect(0, 0, w, h);
+    },
+    reveal(duration = 1200, delay = 0) {
+      if (revealAt !== Infinity) return;
+      revealAt = performance.now() + delay;
+      revealDur = Math.max(1, duration);
+      if (motion.reduced) {
+        revealAt = -Infinity;
+        draw(performance.now());
+      } else play();
+    },
+  };
 }

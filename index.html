@@ -11,9 +11,41 @@
   <meta property="og:description" content="Explore the science, then try each music therapy yourself. Neuropsychiatric Pharmacy Project • Badr University in Cairo." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    // First-open intro: decided before first paint so the hero never flashes.
+    // Not for deep links or reduced motion; "?intro" replays it on purpose.
+    (function (d) {
+      d.classList.add('js');
+      try {
+        var deep = location.hash && location.hash !== '#' && location.hash !== '#top';
+        if (deep || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!/[?&]intro(?:[=&]|$)/.test(location.search) && localStorage.getItem('buc-intro-v1')) return;
+        d.classList.add('has-intro', 'intro-lock');
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        // Safety net: if the app never takes over, never leave the page covered.
+        setTimeout(function () {
+          if (!d.classList.contains('intro-live')) d.classList.remove('has-intro', 'intro-lock');
+        }, 7000);
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
 </head>
 <body>
+  <!-- ============ FIRST-OPEN INTRO (shown only when <html> has .has-intro) ============ -->
+  <div class="intro" data-intro>
+    <div class="intro__curtain" aria-hidden="true"></div>
+    <div class="intro__loader" aria-hidden="true">
+      <svg class="intro__mark" viewBox="0 0 64 64"><path d="M6 38c6.5-11 11-11 17.5 0S35 49 41.5 38 52.5 27 58 38" /><path d="M6 26c6.5-11 11-11 17.5 0S35 37 41.5 26 52.5 15 58 26" /></svg>
+      <span class="intro__bar"><span data-intro-progress></span></span>
+    </div>
+    <div class="intro__scene" data-intro-scene aria-hidden="true"></div>
+    <button class="intro__skip" type="button" data-intro-skip aria-label="Skip intro">
+      <span>Skip</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7l5 5-5 5M13 7l5 5-5 5" /></svg>
+      <span class="intro__time" aria-hidden="true"><span data-intro-time></span></span>
+    </button>
+  </div>
+
   <a class="skip-link" href="#science">Skip to content</a>
 
   <!-- ============ ICON SPRITE ============ -->
@@ -1629,6 +1661,9 @@
       <div class="footer__base">
         <p class="footer__project">Neuropsychiatric Pharmacy Project <span aria-hidden="true">•</span> Badr University in Cairo</p>
         <p class="footer__disclaimer">Educational companion to a university poster. Not medical advice and not a diagnostic or treatment tool.</p>
+        <button class="footer__replay" type="button" data-intro-replay hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg> Replay the intro
+        </button>
       </div>
     </div>
   </footer>

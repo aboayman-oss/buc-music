@@ -10,6 +10,7 @@ import './styles/brain.css';
 import './styles/sections.css';
 import './styles/lab.css';
 import './styles/games.css';
+import './styles/intro.css';
 
 import { initNav } from './core/nav.js';
 import { initReveal, onceVisible } from './core/observe.js';
@@ -32,7 +33,29 @@ const safe = (name, fn) => {
 };
 
 safe('nav', initNav);
-safe('hero', () => initHeroWaves($('[data-hero-waves]')));
+let waves;
+safe('hero', () => (waves = initHeroWaves($('[data-hero-waves]'))));
+
+// First-open intro: its own chunk, fetched only on a first visit (alongside the fonts,
+// behind the preloader) or when someone asks to replay it from the footer.
+safe('intro', () => {
+  const html = document.documentElement;
+  let intro = null;
+  const getIntro = () => (intro ||= import('./core/intro.js').then((m) => m.createIntro({ waves })));
+  if (html.classList.contains('has-intro')) {
+    getIntro()
+      .then((i) => i.first())
+      .catch((err) => {
+        console.error('[intro]', err);
+        html.classList.remove('has-intro', 'intro-lock');
+      });
+  }
+  const replayBtn = $('[data-intro-replay]');
+  if (replayBtn && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    replayBtn.hidden = false;
+    replayBtn.addEventListener('click', () => getIntro().then((i) => i.replay()));
+  }
+});
 safe('brain', () => initBrain($('[data-brain]')));
 safe('challenge', () => initChallenge($('#challenge')));
 safe('modalities', () => initModalities($('[data-modalities]')));
